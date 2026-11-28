@@ -48,8 +48,8 @@ details.help[open] > summary { margin-bottom: .6rem; }
 
 <section class="block" id="pick"><h2>Pick your path</h2>
 <div class="paths" role="tablist">
-<button type="button" class="p" role="tab" data-path="by-hand" aria-selected="false"><p class="lvl">No AI</p><h3>Path 1 · By hand</h3><p><strong>You'll turn in:</strong> your HTML-3 site, finished and improved by hand. At least 4 real pages, 3 blocks from the <span class="u">block library</span>, your brand.</p><span class="go">Show Path 1 steps</span></button>
-<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p><strong>You'll turn in:</strong> a brand-new site, built with Claude Code and hosted on Cloudflare, with tools that help people <strong>learn</strong> the concepts from this module.</p><span class="go">Show Path 2 steps</span></button>
+<button type="button" class="p" role="tab" data-path="by-hand" aria-selected="false"><p class="lvl">No AI</p><h3>Path 1 · By hand</h3><p><strong>You'll turn in:</strong> a complete-looking site, built by hand from your HTML-3 site: a home page plus at least 3 other pages in the menu, 3 blocks from the <span class="u">block library</span>, your brand.</p><span class="go">Show Path 1 steps</span></button>
+<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p><strong>You'll turn in:</strong> a brand-new site, built with Claude Code and hosted on Cloudflare, with tools that help <strong>you</strong> learn something you actually need: another class, a skill, a job.</p><span class="go">Show Path 2 steps</span></button>
 </div>
 <p class="pickhint">More power means a higher bar. Pick the one you can finish well. You can switch back and forth to compare.</p>
 </section>
@@ -61,9 +61,9 @@ details.help[open] > summary { margin-bottom: .6rem; }
 <p>Your submission is complete only if <strong>every</strong> box is true:</p>
 <ul class="must">
 <li>Repo is named <code>bmis235-html-4</code> and starts from your HTML-3 site</li>
-<li>At least <strong>4 pages</strong>, all about your idea, with the <strong>same working menu</strong> on every page</li>
+<li>It <strong>looks like a complete site</strong>: a <strong>home page plus at least 3 other pages</strong>, all linked in the <strong>same working menu</strong> on every page</li>
 <li>Page file names describe the page (<code>aran-islands.html</code>, not <code>page2.html</code> or <code>christinab.html</code>)</li>
-<li>Every page has a real heading and real content: no sample text, no "Page 1", no one-line pages</li>
+<li>Every page has a real heading and real content: no sample text, no "Page 1", no one-line pages. <strong>Bare or thin pages lose points.</strong></li>
 <li><strong>3 blocks</strong> from the block library, rewritten with your own words, photos, alt text and colors</li>
 <li><strong>3 new styles</strong> in <code>styles.css</code>, each its own commit</li>
 <li>README filled in; live link works; every link and image works</li>
@@ -99,7 +99,7 @@ details.help[open] > summary { margin-bottom: .6rem; }
 </section>
 
 <section class="block"><h2>Step 2 · Finish your site</h2><ol>
-<li><strong>Plan on paper:</strong> 4+ pages, what each one is about, and a file name that describes it.</li>
+<li><strong>Plan on paper:</strong> your home page plus 3+ other pages, what each one is about, and a file name that describes it.</li>
 <li><strong>Rename</strong> any page whose name doesn't describe it, then fix the menu on one page and copy it to every page (the HTML-3 move).</li>
 <li>Open the <a href="html-4-blocks.html">block library</a>. Pick <strong>3 blocks</strong> that fit your idea. For each: paste its HTML into a page, paste its CSS at the bottom of <code>styles.css</code>, then <strong>rewrite</strong> the words, photos, <code>alt</code> text and colors until nothing from the sample is left.</li>
 <li><strong>Write real content</strong> on every page: a heading that names the page and at least a few sentences or a block that says something.</li>
@@ -127,7 +127,7 @@ Path 1 · By hand, and why I picked it.
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
 <tr><td>3 blocks from the library, fully rewritten as your own (words, photos, alt text, colors)</td><td class="n">3</td></tr>
-<tr><td>4+ real pages with descriptive names, the same working menu, your stylesheet on every page</td><td class="n">2</td></tr>
+<tr><td>Complete site: home page + 3 or more linked pages in one working menu, real content on every page, your stylesheet throughout. <em>Bare or thin pages lose points.</em></td><td class="n">2</td></tr>
 <tr><td>3 new styles, each its own commit</td><td class="n">2</td></tr>
 <tr><td>README: your path and an honest "by hand vs by AI"</td><td class="n">2</td></tr>
 <tr><td>Working live link; every link and image works</td><td class="n">1</td></tr>
@@ -141,9 +141,42 @@ Path 1 · By hand, and why I picked it.
 <div class="pathpanel" id="full-build" role="tabpanel">
 
 <section class="block"><h2>Path 2 · What you're building</h2>
-<p>A <strong>brand-new site</strong>, separate from HTML-3, whose whole purpose is to help people <strong>learn</strong> the concepts from this module: tags, head vs body, styling, links and file paths, the stylesheet and the cascade, embedding, repos and commits, hosting.</p>
-<p>It holds <strong>at least 2 learning tools</strong>, each one interactive and each one teaching a concept correctly. You decide what to build; Claude Code builds it; you check that it teaches the right thing.</p>
-<div class="callout warn"><p><strong>Not a "cool site."</strong> An apartment finder, a portfolio, a game about something else, or a travel site does <strong>not</strong> count, however impressive. If it doesn't teach a concept from this module, it doesn't meet this path.</p></div>
+<p>A <strong>brand-new site</strong>, separate from HTML-3, that helps <strong>you learn something you actually need</strong>: a class you're taking right now, an exam coming up, a skill for an internship or job. Not HTML. Something real to you.</p>
+<p>Your site holds <strong>at least 2 learning tools</strong>. Each one is one of two kinds:</p>
+<ul>
+<li><strong>An output that helps you learn.</strong> You put something in, it gives you something to study with: paste your notes and get flashcards, pick a chapter and get practice problems, type a topic and get a ready-to-use NotebookLM audio prompt or a one-page study guide.</li>
+<li><strong>A dynamic tool you interact with.</strong> You learn by doing: a quiz that adapts to wrong answers, a calculator that shows every step, a simulation with sliders, a drill that times you.</li>
+</ul>
+<div class="callout warn"><p><strong>Not a "cool site," and not another HTML lesson.</strong> An apartment finder or a travel site doesn't teach you anything. A quiz about HTML tags doesn't solve a problem you have. Pick content from a class or goal you care about.</p></div>
+</section>
+
+<section class="block"><h2>Step 0 · Find your problem</h2>
+<p>Spend 10 minutes on this before you build anything. Answer on paper:</p>
+<ol>
+<li>Which class is hardest for you this semester? What exactly is hard: memorizing, formulas, practice, understanding why?</li>
+<li>What's your next exam, project or interview? What would you study with if someone built it for you?</li>
+<li>How do you learn best: listening, seeing, practicing, or a story?</li>
+</ol>
+<p><strong>Ideas to steal and make yours:</strong></p>
+<ul>
+<li><em>Accounting:</em> a journal-entry drill that gives you a transaction and checks your debits and credits.</li>
+<li><em>Finance:</em> a time-value-of-money calculator that shows each step, with sliders for rate and years.</li>
+<li><em>Economics:</em> a supply and demand graph you drag, showing what happens to price and quantity.</li>
+<li><em>Statistics:</em> a sampling simulator that shows the distribution changing as you add samples.</li>
+<li><em>Marketing or management:</em> paste your lecture notes, get flashcards and a practice quiz.</li>
+<li><em>A language class:</em> a vocabulary drill with spaced repetition that remembers what you missed.</li>
+<li><em>Job prep:</em> an interview-question trainer for your field, with a timer and a self-score.</li>
+</ul>
+<details class="help"><summary>Stuck for an idea? Have Claude interview you.</summary>
+<p>Paste this into Claude chat (not Claude Code) and answer its questions:</p>
+<pre><code>Interview me, one question at a time, to find a learning tool I should
+build for myself. Ask about my classes this semester, what's hardest,
+my next exam or project, and how I learn best. After 5-6 questions,
+suggest 3 tools I could build as a simple website: each one either
+gives me something to study with, or lets me practice interactively.
+Keep each idea to 2 sentences.</code></pre>
+<p class="why">What's happening: you're using chat for what it's best at, thinking. You decide which idea is worth building; then Claude Code builds it.</p>
+</details>
 </section>
 
 <section class="block"><h2>Path 2 · Must-haves</h2>
@@ -151,10 +184,10 @@ Path 1 · By hand, and why I picked it.
 <ul class="must">
 <li>Repo is named <code>bmis235-html-4</code></li>
 <li>Live on <strong>Cloudflare</strong> (a <code>.pages.dev</code> or <code>.workers.dev</code> link)</li>
-<li>A home page that says what the site teaches and links to every tool</li>
-<li><strong>At least 2 learning tools</strong>, each about a concept from this module, each interactive</li>
-<li>Every tool teaches the concept <strong>accurately</strong> (you checked it, not just the AI)</li>
-<li>A classmate tested it, and you made at least one change from their feedback</li>
+<li>A home page that says what you're learning, which class or goal it's for, and links to every tool</li>
+<li><strong>At least 2 learning tools</strong> for content you actually need (not HTML), each an output you study with or a tool you interact with</li>
+<li>Every tool is <strong>accurate</strong> (you checked it against your class material, not just the AI)</li>
+<li>You actually <strong>used it</strong> to study, and a classmate tested it; you made at least one change from what you learned</li>
 <li>README filled in, including "by hand vs by AI"</li>
 </ul>
 </section>
@@ -168,18 +201,12 @@ Path 1 · By hand, and why I picked it.
 </section>
 
 <section class="block"><h2>Step 2 · Build your learning tools</h2><ol>
-<li><strong>Pick 2+ concepts</strong> from this module you want to teach.</li>
-<li><strong>Pick how you learn</strong> and build for that:
-<ul>
-<li><em>Listen:</em> type in a concept, get a ready-to-use NotebookLM prompt for an audio explainer.</li>
-<li><em>See:</em> an animation of a link finding a file, or one stylesheet styling four pages.</li>
-<li><em>Story:</em> turns a concept into a short story with characters.</li>
-<li><em>Practice:</em> a quiz, a broken-menu debugger, a "find the missing link line" game.</li>
-</ul></li>
-<li><strong>Check every tool yourself.</strong> Take the quiz, try wrong answers, read the explanations. If the AI got a concept wrong, tell it exactly what's wrong and have it fix it.</li>
-<li><strong>Have a classmate test it.</strong> Did it teach them? Make at least one change from their feedback and write down what you changed.</li>
+<li><strong>Pick 2+ tools</strong> from your Step 0 answers.</li>
+<li><strong>Build it for how you learn:</strong> listening (audio prompts), seeing (diagrams, animations, sliders), story (scenarios), or practice (quizzes, drills).</li>
+<li><strong>Check every tool against your class material.</strong> Use it, try wrong answers, compare to your notes or textbook. If the AI got something wrong, tell it exactly what's wrong and have it fix it.</li>
+<li><strong>Use it to actually study,</strong> then have a classmate try it. Make at least one change from what you both learned, and write down what you changed.</li>
 </ol>
-<p class="why">What's happening: with these tools, building something is easy. Building something that teaches correctly is not. You have to understand the concept to know whether the AI got it right.</p>
+<p class="why">What's happening: with these tools, building something is easy. Building something you'll actually use, and that's correct, is not. That's the skill: spotting a real problem, deciding what to build, and checking the result.</p>
 </section>
 
 <section class="block"><h2>Step 3 · Your README</h2>
@@ -191,33 +218,38 @@ Path 1 · By hand, and why I picked it.
 ## My path
 Path 2 · Full build, and why I picked it.
 
-## My learning tools
-**Tool 1:** (name) teaches (concept)
-**Tool 2:** (name) teaches (concept)
+## The problem I'm solving
+**Class or goal:** (which class, exam, skill or job)
+**What's hard about it:**
 **Built for how I learn because:**
+
+## My learning tools
+**Tool 1:** (name): what it does, and how it helps me learn
+**Tool 2:** (name): what it does, and how it helps me learn
 
 ## By hand vs by AI
 **I decided:** (what to build, the concepts, how it should teach)
 **AI made:** (what Claude built)
 **I checked it by:** (how you tested that it works and teaches correctly)
 
-## Classmate test
-**Tested by:** (first name) **What I changed:**</code></pre>
+## Did it work?
+**How I used it to study:**
+**Tested by:** (classmate's first name) **What I changed:**</code></pre>
 <p class="why">Using AI isn't cheating. Hiding what made what is. "How I checked it" is the part an employer would care about most.</p>
 </section>
 
 <section class="block"><h2>Rubric · Path 2</h2>
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
-<tr><td>2+ interactive learning tools that teach concepts from this module accurately</td><td class="n">3</td></tr>
-<tr><td>Tested by a classmate, with one change from their feedback</td><td class="n">2</td></tr>
-<tr><td>Built for how you learn (explained in README)</td><td class="n">1</td></tr>
+<tr><td>2+ learning tools for content you actually need (not HTML), accurate and working</td><td class="n">3</td></tr>
+<tr><td>Used to study and tested by a classmate, with one change from what you learned</td><td class="n">2</td></tr>
+<tr><td>Solves a real learning problem of yours, built for how you learn (README)</td><td class="n">1</td></tr>
 <tr><td>Deployed from GitHub through Cloudflare</td><td class="n">1</td></tr>
-<tr><td>README: tools, "by hand vs by AI", classmate test</td><td class="n">2</td></tr>
+<tr><td>README: the problem, your tools, "by hand vs by AI", did it work</td><td class="n">2</td></tr>
 <tr><td>Working live link; everything works</td><td class="n">1</td></tr>
 <tr class="total"><td>Total</td><td class="n">10</td></tr>
 </table>
-<p>Not a learning site, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
+<p>Not a learning tool for something you need, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
 </section>
 </div>
 
