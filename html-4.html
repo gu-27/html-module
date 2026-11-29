@@ -150,14 +150,14 @@ Path 1 · By hand, and why I picked it.
 <section class="block"><h2>Step 1 · Find your problem (no AI)</h2>
 <p>Do this step <strong>without AI</strong>. It's the part AI can't do for you, and it's the part that's graded most.</p>
 <ol>
-<li><strong>Notice.</strong> For a few days, pay attention to where learning is painful: what you avoid, where you lose time, what you keep getting wrong, what you'd pay someone to fix.</li>
-<li><strong>Pick one pain point</strong> and write a problem statement in your own words:
+<li><strong>Notice.</strong> Think about where learning is painful for you right now: what you avoid, where you lose time, what you keep getting wrong, what you'd pay someone to fix.</li>
+<li><strong>Pick one pain point</strong> and write a three-line problem statement in your own words:
 <ul>
 <li><strong>The problem:</strong> what exactly is hard, in which class or goal?</li>
 <li><strong>How I know it's real:</strong> evidence, such as a grade, hours lost, the same mistake on three quizzes.</li>
 <li><strong>What "fixed" looks like:</strong> how you'd know a tool helped.</li>
 </ul></li>
-<li><strong>Submit your problem statement in Canvas</strong> before you build anything. You'll get it approved or sent back with questions. Don't start building until it's approved.</li>
+<li><strong>Put it at the top of your home page</strong>, word for word, before anything else on the site. It's the first thing that gets graded.</li>
 </ol>
 <p class="why">What's happening: most people jump straight to a solution. Starting from a proven problem is what separates something people use from something that just looks nice.</p>
 </section>
@@ -165,19 +165,18 @@ Path 1 · By hand, and why I picked it.
 <section class="block"><h2>Path 2 · Must-haves</h2>
 <p>Your submission is complete only if <strong>every</strong> box is true:</p>
 <ul class="must">
-<li>Your <strong>problem statement was approved</strong> before you built</li>
+<li>Your three-line <strong>problem statement</strong>, in your own words, is at the <strong>top of your home page</strong></li>
 <li>Repo is named <code>bmis235-html-4</code></li>
 <li>Live on <strong>Cloudflare</strong> (a <code>.pages.dev</code> or <code>.workers.dev</code> link)</li>
-<li>A home page that states your problem and links to every tool</li>
+<li>Your home page links to every tool and ends with a short <strong>"Did it work?"</strong> section</li>
 <li><strong>At least 2 tools</strong> that go straight at your problem (not HTML lessons), each an output you study with or a tool you interact with</li>
 <li>Every tool is <strong>accurate</strong> (you checked it against your class material, not just the AI)</li>
 <li>You actually <strong>used it</strong> to study, and a classmate tested it; you made at least one change from what you learned</li>
-<li>README filled in, including "by hand vs by AI"</li>
 </ul>
 </section>
 
-<section class="block"><h2>Step 2 · Set up (once approved)</h2><ol>
-<li><strong>Make an empty repo:</strong> <a href="https://github.com/new">github.com/new</a> → name <code>bmis235-html-4</code>, <strong>Public</strong>, check <strong>Add a README file</strong>, create.</li>
+<section class="block"><h2>Step 2 · Set up</h2><ol>
+<li><strong>Make an empty repo:</strong> <a href="https://github.com/new">github.com/new</a> → name <code>bmis235-html-4</code>, <strong>Public</strong>, check <strong>Add a README file</strong> (it just gives the repo a first file), create.</li>
 <li><strong>Connect Claude Code to it.</strong> You need a paid plan (Claude Pro, or ChatGPT's equivalent). Use Claude Code on the web at claude.ai or in VS Code, and give it access to your <code>bmis235-html-4</code> repo. You describe what you want; it writes the code and commits it, usually as a pull request you approve.</li>
 <li><strong>Connect the repo to Cloudflare.</strong> Free account at <a href="https://dash.cloudflare.com/sign-up">cloudflare.com</a> → <strong>Workers &amp; Pages</strong> → create an application → connect GitHub → pick <code>bmis235-html-4</code>. No build step needed for plain HTML. You'll get a link that updates on every change. Screens look different? Search <em>connect GitHub repo to Cloudflare Pages</em>.</li>
 </ol>
@@ -193,49 +192,35 @@ Path 1 · By hand, and why I picked it.
 <p class="why">What's happening: with these tools, building something is easy. Building something you'll actually use, and that's correct, is not. That's the skill: spotting a real problem, deciding what to build, and checking the result.</p>
 </section>
 
-<section class="block"><h2>Step 4 · Your README</h2>
-<p>Replace your <code>README.md</code> with this and fill it in:</p>
-<pre><code># HTML-4: YOUR SITE NAME
-**By:** YOUR NAME (YOUR-GU-USERNAME)
-**Live site:** YOUR CLOUDFLARE LINK
+<section class="block"><h2>Step 4 · Finish your home page</h2>
+<p>Everything gets graded from your <strong>live site</strong>, so your home page tells the whole story. Build it in this order (Claude can lay it out, but the words in the first and last parts are yours):</p>
+<pre><code>THE PROBLEM          (top, your three lines, word for word)
+  The problem:
+  How I know it's real:
+  What "fixed" looks like:
 
-## My path
-Path 2 · Full build, and why I picked it.
+MY TOOLS             (a link to each tool, one line on why it should help)
 
-## The problem I'm solving
-**The problem:** (your approved problem statement)
-**How I know it's real:**
-**What "fixed" looks like:**
-
-## My learning tools
-**Tool 1:** (name): what it does, and why it should fix the problem
-**Tool 2:** (name): what it does, and why it should fix the problem
-
-## By hand vs by AI
-**I decided:** (the problem, what would fix it, what to build)
-**AI made:** (what Claude built)
-**I checked it by:** (how you tested that it works and teaches correctly)
-
-## Did it work?
-**How I used it:**
-**Did it fix the problem? How do I know:**
-**Tested by:** (classmate's first name) **What I changed:**
-**What I'd build next:**</code></pre>
-<p class="why">Using AI isn't cheating. Hiding what made what is. "How I checked it" is the part an employer would care about most.</p>
+DID IT WORK?         (bottom, your own words)
+  How I used it:
+  Did it fix the problem? How do I know:
+  Tested by (classmate's first name), and what I changed:
+  What I decided vs what AI built:</code></pre>
+<p class="why">Using AI isn't cheating. Hiding what made what is. The top and bottom of this page are the parts only you can write.</p>
 </section>
 
 <section class="block"><h2>Rubric · Path 2</h2>
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
-<tr><td><strong>The what:</strong> a real, specific problem, proven with evidence, with a clear "fixed" (approved before building)</td><td class="n">3</td></tr>
+<tr><td><strong>The what:</strong> a real, specific problem, proven with evidence, with a clear "fixed" (top of your home page)</td><td class="n">3</td></tr>
 <tr><td><strong>Did it work:</strong> used for real, tested by a classmate, honest about whether it fixed the problem, one change made</td><td class="n">2</td></tr>
 <tr><td><strong>The how:</strong> 2+ working, accurate tools that go straight at the problem</td><td class="n">2</td></tr>
 <tr><td>Deployed from GitHub through Cloudflare</td><td class="n">1</td></tr>
-<tr><td>README: problem, tools, "by hand vs by AI", did it work</td><td class="n">1</td></tr>
+<tr><td>Home page tells the story: problem at top, tools linked, "Did it work?" at bottom</td><td class="n">1</td></tr>
 <tr><td>Working live link; everything works</td><td class="n">1</td></tr>
 <tr class="total"><td>Total</td><td class="n">10</td></tr>
 </table>
-<p>No approved problem, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
+<p>No problem statement at the top of your home page, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
 </section>
 </div>
 
@@ -243,7 +228,7 @@ Path 2 · Full build, and why I picked it.
 <section class="block"><h2>Submit</h2><ol>
 <li>Tick every must-have for your path.</li>
 <li>Click every link on every page of your live site.</li>
-<li>In Canvas, paste your <strong>live link</strong> (GitHub Pages for Path 1, Cloudflare for Path 2) and your <strong>repo link</strong>, so your README shows.</li>
+<li>In Canvas, paste your <strong>live link</strong> (GitHub Pages for Path 1, Cloudflare for Path 2) and your <strong>repo link</strong>.</li>
 </ol>
 <details class="help"><summary>Stuck? Open this.</summary>
 <ol>
