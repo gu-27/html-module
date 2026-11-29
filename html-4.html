@@ -23,6 +23,12 @@
 .js .pathpanel.on { display: block; }
 .pathpanel.on > .block:first-child { border-color: #D97757; }
 .pickhint { color: var(--muted); }
+.must { list-style: none; padding-left: 0; }
+.must li { position: relative; padding: .35rem 0 .35rem 2rem; }
+.must li::before { content: ""; position: absolute; left: 0; top: .55rem; width: 1.1rem; height: 1.1rem; border: 2px solid #141413; border-radius: 4px; background: #fff; }
+details.help { margin-top: 1rem; border: 2px solid #c3c9d2; border-radius: 10px; padding: .6rem 1rem; background: #fafafa; }
+details.help > summary { cursor: pointer; font-weight: 700; }
+details.help[open] > summary { margin-bottom: .6rem; }
 </style>
 </head>
 <body>
@@ -35,73 +41,74 @@
 <div class="hero">
 <p class="kicker">HTML-4 · Final</p>
 <h1>Your Site, Your Path</h1>
-<p class="lede">Take your site as far as you want, with the tools you choose. Fewer steps this time: you know how this works now.</p>
+<p class="lede">Two paths. Pick one. Each path has its own steps, its own checklist and its own rubric.</p>
 <div class="meta"><span class="pill">10 points</span><span class="pill">Repo: bmis235-html-4</span><span class="pill">Two paths</span></div>
 <p><a class="btn ghost" href="slides/html-4.html">Class slides</a> <a class="btn ghost" href="html-4-blocks.html">Block library</a></p>
 </div>
 
-<section class="block"><h2>1 · Copy your HTML-3 site</h2><ol>
-<li>Go to <a href="https://github.com/new/import">github.com/new/import</a>.</li>
-<li>Paste your HTML-3 repo's address. Don't type it: <strong>copy it</strong> from your browser's address bar while you're on your HTML-3 repo's page. It looks like <code>https://github.com/YOUR-GITHUB-USERNAME/YOUR-HTML-3-REPO</code>.
-<div class="callout warn"><p><strong>Replace both capital-letter parts with your own.</strong> <code>YOUR-GITHUB-USERNAME</code> becomes your GitHub username, and <code>YOUR-HTML-3-REPO</code> becomes the exact name of your HTML-3 repo. Pasting the address exactly as written above will not work.</p>
-<p>Example: username <code>alex-zag</code>, HTML-3 repo <code>my-house-site</code> → <code>https://github.com/alex-zag/my-house-site</code></p></div></li>
-<li>Name the new repository <code>bmis235-html-4</code>, set it to <strong>Public</strong>, and click <strong>Begin import</strong>.</li>
-<li>When it's done: <strong>Settings → Pages</strong> → Deploy from a branch, <strong>main</strong>, <strong>/ (root)</strong>, Save.</li>
-</ol>
-<p class="why">What's happening: importing makes a full copy, history and all. Your HTML-3 site stays exactly as you turned it in, and HTML-4 starts from everything you've already built.</p>
-
-<h3>Import gave you an error?</h3>
-<p>The most common cause: the address doesn't match your HTML-3 repo's <strong>real name</strong>. Many of you named it something other than <code>bmis235-html-3</code>, and the import tool needs the exact name, letter for letter.</p>
-<div class="callout warn"><p><strong>Error says <code>github.io</code> or "not found"?</strong> You pasted your <strong>live site link</strong>, not your <strong>repo address</strong>. The import tool needs the repo.</p>
-<p>Live site (wrong): <code>https://alex-zag.github.io/my-house-site/</code><br>
-Repo address (right): <code>https://github.com/alex-zag/my-house-site</code></p>
-<p>The repo address starts with <code>github.com</code>, then your username, then the repo name. No <code>.io</code>, no <code>index.html</code>.</p>
-<p><strong>Try again:</strong> the failed import already created a <code>bmis235-html-4</code> repo, so that name is taken. Open it, go to <strong>Settings</strong>, scroll to the bottom and <strong>delete this repository</strong>. Then start over at <a href="https://github.com/new/import">github.com/new/import</a> with the right address.</p></div>
-<p><strong>Fix 1 · Find the real name, then try again.</strong></p>
-<ol>
-<li>Open your HTML-3 <strong>live link</strong>, the one you submitted in Canvas. The repo name is the part right after <code>github.io/</code>. In <code>https://alex-zag.github.io/my-house-site/</code>, it's <code>my-house-site</code>.</li>
-<li>Or go to <code>https://github.com/YOUR-GITHUB-USERNAME?tab=repositories</code>, with <strong>your own username</strong> in place of <code>YOUR-GITHUB-USERNAME</code>, and find it in your list.</li>
-<li>Click into that repo, copy the address from your browser's address bar, and paste it into the import page. It should end in <strong>your</strong> username, a slash, and <strong>your</strong> HTML-3 repo name.</li>
-</ol>
-<p><strong>Fix 2 · Turn your HTML-3 repo into a template (easiest).</strong> No address to type, any repo name works, and it works even if your HTML-3 repo is private. You used this same button to start HTML-3.</p>
-<ol>
-<li>Open your HTML-3 repo and click <strong>Settings</strong>.</li>
-<li>Near the top, under the repository name, check <strong>Template repository</strong>.</li>
-<li>Click the <strong>Code</strong> tab. A green <strong>Use this template</strong> button now appears. Click it, then <strong>Create a new repository</strong>.</li>
-<li>Name it <code>bmis235-html-4</code>, set it to <strong>Public</strong>, and click <strong>Create repository</strong>. Already have a broken <code>bmis235-html-4</code> from a failed import? Delete it first (its <strong>Settings</strong>, scroll to the bottom).</li>
-<li>In the new repo, turn on <strong>Settings → Pages</strong> as in step 4 above.</li>
-</ol>
-<p class="why">What's happening: a template tells GitHub "new repos can start as a copy of this one." Your HTML-3 repo doesn't change, and every file, including <code>img</code>, comes over. The new repo starts with fresh history.</p>
-<p><strong>Fix 3 · Download and upload.</strong> Use this if the template button doesn't appear, or if you already made an empty <code>bmis235-html-4</code> and want to fill it.</p>
-<ol>
-<li>Open your HTML-3 repo. Click the green <strong>Code</strong> button → <strong>Download ZIP</strong>.</li>
-<li>Find the ZIP in your Downloads and <strong>unzip</strong> it (double-click on a Mac; right-click → <strong>Extract All</strong> on Windows). You'll get a folder with your <code>.html</code> files, <code>styles.css</code> and <code>img</code>.</li>
-<li>Go to <a href="https://github.com/new">github.com/new</a>. Name it <code>bmis235-html-4</code>, set it to <strong>Public</strong>, check <strong>Add a README file</strong>, and click <strong>Create repository</strong>. Already have an empty <code>bmis235-html-4</code>? Skip this step and use that one.</li>
-<li>In the new repo: <strong>Add file → Upload files</strong>. Open the unzipped folder, select <strong>everything inside it</strong> (including the <code>img</code> folder), and drag it all onto the upload page. Commit.</li>
-<li>Check that <code>index.html</code> is at the top level of the repo, not inside another folder, and that <code>img</code> came over with your pictures in it. Then turn on <strong>Settings → Pages</strong> as in step 4 above.</li>
-</ol>
-<p class="why">What's happening: a repo is just a folder with a memory. Download ZIP gives you the folder; uploading puts the same files in a new repo. You lose the old commit history, but your site is identical. If your pages show up but the images don't, the <code>img</code> folder didn't upload: open it in your new repo and drag your pictures in.</p>
-<p>Want a fresh idea instead of your HTML-3 one? Fine. Keep the structure (menu, stylesheet, pages) and change the content.</p>
-</section>
-
-<section class="block" id="pick"><h2>2 · Pick your path</h2>
-<p>Two paths. Pick one, and only its steps will show below.</p>
+<section class="block" id="pick"><h2>Pick your path</h2>
 <div class="paths" role="tablist">
-<button type="button" class="p" role="tab" data-path="by-hand" aria-selected="false"><p class="lvl">No AI</p><h3>Path 1 · By hand</h3><p>Finish your site yourself, using ready-made blocks from the <span class="u">block library</span>. A simple site, done well.</p><span class="go">Show Path 1 steps</span></button>
-<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p>Claude connected to your GitHub, deployed through Cloudflare. Higher bar: you build a learning tool.</p><span class="go">Show Path 2 steps</span></button>
+<button type="button" class="p" role="tab" data-path="by-hand" aria-selected="false"><p class="lvl">No AI</p><h3>Path 1 · By hand</h3><p><strong>You'll turn in:</strong> a complete-looking site, built by hand from your HTML-3 site: a home page plus at least 3 other pages in the menu, 3 blocks from the <span class="u">block library</span>, your brand.</p><span class="go">Show Path 1 steps</span></button>
+<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p><strong>You'll turn in:</strong> a real problem you found in how you learn, and a site you built with AI to solve it. You decide <strong>what</strong>; AI helps with <strong>how</strong>.</p><span class="go">Show Path 2 steps</span></button>
 </div>
 <p class="pickhint">More power means a higher bar. Pick the one you can finish well. You can switch back and forth to compare.</p>
 </section>
 
+<!-- ======================= PATH 1 ======================= -->
 <div class="pathpanel" id="by-hand" role="tabpanel">
-<section class="block"><h2>Path 1 · By hand</h2><ol>
-<li>Plan your pages on paper again: at least <strong>4 pages</strong>, same menu on every one.</li>
-<li>Open the <a href="html-4-blocks.html">block library</a>. Pick <strong>3 blocks</strong> that fit your idea.</li>
-<li>For each block: paste its HTML into a page, paste its CSS at the bottom of <code>styles.css</code>, then change the words, photos, <code>alt</code> text and colors until it's yours.</li>
-<li>Add <strong>3 new styles</strong> of your own to <code>styles.css</code>, each as its own commit.</li>
-</ol></section>
 
-<section class="block"><h2>3 · Your README</h2>
+<section class="block"><h2>Path 1 · Must-haves</h2>
+<p>Your submission is complete only if <strong>every</strong> box is true:</p>
+<ul class="must">
+<li>Repo is named <code>bmis235-html-4</code> and starts from your HTML-3 site</li>
+<li>It <strong>looks like a complete site</strong>: a <strong>home page plus at least 3 other pages</strong>, all linked in the <strong>same working menu</strong> on every page</li>
+<li>Page file names describe the page (<code>aran-islands.html</code>, not <code>page2.html</code> or <code>christinab.html</code>)</li>
+<li>Every page has a real heading and real content: no sample text, no "Page 1", no one-line pages. <strong>Bare or thin pages lose points.</strong></li>
+<li><strong>3 blocks</strong> from the block library, rewritten with your own words, photos, alt text and colors</li>
+<li><strong>3 new styles</strong> in <code>styles.css</code>, each its own commit</li>
+<li>README filled in; live link works; every link and image works</li>
+</ul>
+</section>
+
+<section class="block"><h2>Step 1 · Copy your HTML-3 site</h2><ol>
+<li>Go to <a href="https://github.com/new/import">github.com/new/import</a>.</li>
+<li>Paste your HTML-3 repo's address. <strong>Copy it</strong> from your browser's address bar while you're on your HTML-3 repo's page. It looks like <code>https://github.com/YOUR-GITHUB-USERNAME/YOUR-HTML-3-REPO</code>, with <strong>your</strong> username and <strong>your</strong> repo name in place of the capital letters.</li>
+<li>Name the new repository <code>bmis235-html-4</code>, set it to <strong>Public</strong>, and click <strong>Begin import</strong>.</li>
+<li>When it's done: <strong>Settings → Pages</strong> → Deploy from a branch, <strong>main</strong>, <strong>/ (root)</strong>, Save.</li>
+</ol>
+<p class="why">What's happening: importing makes a full copy, history and all. Your HTML-3 site stays exactly as you turned it in.</p>
+
+<details class="help"><summary>Import gave you an error? Open this.</summary>
+<div class="callout warn"><p><strong>Error mentions <code>github.io</code> or "not found"?</strong> You pasted your <strong>live site link</strong>, not your <strong>repo address</strong>.</p>
+<p>Live site (wrong): <code>https://alex-zag.github.io/my-house-site/</code><br>Repo address (right): <code>https://github.com/alex-zag/my-house-site</code></p>
+<p>A failed import already created a <code>bmis235-html-4</code> repo, so that name is taken. Open it, go to <strong>Settings</strong>, scroll to the bottom and <strong>delete this repository</strong>. Then try again.</p></div>
+<p><strong>Fix 1 · Find the real name.</strong> Your HTML-3 repo name is the part of your HTML-3 live link right after <code>github.io/</code>. Or go to <code>https://github.com/YOUR-GITHUB-USERNAME?tab=repositories</code> (your username) and find it. Click into it, copy the address bar, paste it into the import page.</p>
+<p><strong>Fix 2 · Make your HTML-3 repo a template (easiest).</strong></p>
+<ol>
+<li>Open your HTML-3 repo → <strong>Settings</strong> → check <strong>Template repository</strong>.</li>
+<li>Click the <strong>Code</strong> tab → green <strong>Use this template</strong> → <strong>Create a new repository</strong>.</li>
+<li>Name it <code>bmis235-html-4</code>, <strong>Public</strong>, <strong>Create repository</strong>. Then turn on <strong>Settings → Pages</strong>.</li>
+</ol>
+<p><strong>Fix 3 · Download and upload.</strong></p>
+<ol>
+<li>HTML-3 repo → green <strong>Code</strong> → <strong>Download ZIP</strong>, then unzip it.</li>
+<li><a href="https://github.com/new">github.com/new</a> → name <code>bmis235-html-4</code>, Public, check <strong>Add a README file</strong>, create. (Already have an empty one? Use it.)</li>
+<li><strong>Add file → Upload files</strong>, drag in everything from the unzipped folder, including <code>img</code>. Commit. Check that <code>index.html</code> is at the top level, then turn on Pages.</li>
+</ol>
+</details>
+</section>
+
+<section class="block"><h2>Step 2 · Finish your site</h2><ol>
+<li><strong>Plan on paper:</strong> your home page plus 3+ other pages, what each one is about, and a file name that describes it.</li>
+<li><strong>Rename</strong> any page whose name doesn't describe it, then fix the menu on one page and copy it to every page (the HTML-3 move).</li>
+<li>Open the <a href="html-4-blocks.html">block library</a>. Pick <strong>3 blocks</strong> that fit your idea. For each: paste its HTML into a page, paste its CSS at the bottom of <code>styles.css</code>, then <strong>rewrite</strong> the words, photos, <code>alt</code> text and colors until nothing from the sample is left.</li>
+<li><strong>Write real content</strong> on every page: a heading that names the page and at least a few sentences or a block that says something.</li>
+<li>Add <strong>3 new styles</strong> of your own to <code>styles.css</code>, each as its own commit.</li>
+</ol>
+<p class="why">What's happening: this is the hand-coded version of a finished site. The bar isn't fancy; it's complete. A stranger should be able to click every menu button and find a real page about your idea.</p>
+</section>
+
+<section class="block"><h2>Step 3 · Your README</h2>
 <p>Replace your <code>README.md</code> with this and fill it in:</p>
 <pre><code># HTML-4: YOUR SITE NAME
 **By:** YOUR NAME (YOUR-GU-USERNAME)
@@ -119,86 +126,120 @@ Path 1 · By hand, and why I picked it.
 <section class="block"><h2>Rubric · Path 1</h2>
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
-<tr><td>3 blocks from the library, made your own (words, photos, alt text, colors)</td><td class="n">3</td></tr>
-<tr><td>4+ pages, the same working menu, your stylesheet on every page</td><td class="n">2</td></tr>
+<tr><td>3 blocks from the library, fully rewritten as your own (words, photos, alt text, colors)</td><td class="n">3</td></tr>
+<tr><td>Complete site: home page + 3 or more linked pages in one working menu, real content on every page, your stylesheet throughout. <em>Bare or thin pages lose points.</em></td><td class="n">2</td></tr>
 <tr><td>3 new styles, each its own commit</td><td class="n">2</td></tr>
 <tr><td>README: your path and an honest "by hand vs by AI"</td><td class="n">2</td></tr>
 <tr><td>Working live link; every link and image works</td><td class="n">1</td></tr>
 <tr class="total"><td>Total</td><td class="n">10</td></tr>
-</table></section>
+</table>
+<p>Missing a must-have? The submission is incomplete and comes back to you to fix.</p>
+</section>
 </div>
 
+<!-- ======================= PATH 2 ======================= -->
 <div class="pathpanel" id="full-build" role="tabpanel">
-<section class="block"><h2>Path 2 · Full build</h2>
-<p><strong>The setup:</strong> a paid AI plan (Claude Pro, or ChatGPT's equivalent) connected to your GitHub, so the AI edits and commits to your repo directly, plus Cloudflare to host it.</p>
+
+<section class="block"><h2>Path 2 · This isn't an ordinary assignment</h2>
+<p>AI can build almost anything now. Building is the easy part, and it gets easier every month. What's getting <strong>more</strong> valuable is knowing <strong>what</strong> is worth building: spotting a real pain point, understanding it, and deciding what would actually fix it.</p>
+<p>So this path is graded mostly on the <strong>what</strong>. You'll find a real, specific problem in how you learn: a <strong>particular class</strong>, a <strong>concept you've had a hard time understanding</strong>, or a <strong>concrete goal</strong> like a certification or an interview. You'll prove it's real, decide what would solve it, then use AI to build the <strong>how</strong> and test whether it worked.</p>
+<p>There are no examples here on purpose. Examples become the answer, and the answer has to come from your problem, not ours.</p>
+<div class="callout warn"><p><strong>The easy route won't score well.</strong> A polished site that solves a made-up or shallow problem earns few points. A rough site that clearly solves a real problem you proved earns most of them.</p></div>
+</section>
+
+<section class="block"><h2>Step 1 · Find your problem (no AI)</h2>
+<p>Do this step <strong>without AI</strong>. It's the part AI can't do for you, and it's the part that's graded most.</p>
 <ol>
-<li><strong>Connect Claude to GitHub.</strong> Use Claude Code, on the web at claude.ai or in VS Code, and give it access to your <code>bmis235-html-4</code> repo. From then on you describe changes in chat and it commits them. Your commit history still records every change, and you can ask it to undo one.</li>
-<li><strong>Connect your repo to Cloudflare.</strong> Make a free account at <a href="https://dash.cloudflare.com/sign-up">cloudflare.com</a>, go to <strong>Workers &amp; Pages</strong>, create an application, connect your GitHub, and pick your repo. There's no build step: it's plain HTML. You'll get a free <code>.pages.dev</code> or <code>.workers.dev</code> link that updates on every push. Screens look different? Search <em>connect GitHub repo to Cloudflare Pages</em>.</li>
-<li><strong>Build a learning tool.</strong> Not "a cool site." A tool that helps someone learn an HTML-1 to HTML-3 concept (tags, head vs body, links, paths, the stylesheet, the cascade), built for <strong>how you learn</strong>:
+<li><strong>Notice.</strong> Think about where learning is painful for you right now: what you avoid, where you lose time, what you keep getting wrong, a concept that never clicked, what you'd pay someone to fix.</li>
+<li><strong>Pick one pain point</strong> and write a three-line problem statement in your own words:
 <ul>
-<li><em>Listen:</em> type in a concept, get a ready-to-use NotebookLM prompt for an audio explainer.</li>
-<li><em>See:</em> an animation of a link finding a file, or one stylesheet styling four pages.</li>
-<li><em>Story:</em> turns a concept into a short story with characters.</li>
-<li><em>Practice:</em> a quiz, a broken-menu debugger, a "find the missing link line" game.</li>
+<li><strong>The problem:</strong> what exactly is hard? Name the class, the concept or the goal. Specific beats general: "I'm bad at studying" is too vague.</li>
+<li><strong>How I know it's real:</strong> evidence, such as a grade, hours lost, the same mistake on three quizzes.</li>
+<li><strong>What "fixed" looks like:</strong> how you'd know a tool helped.</li>
 </ul></li>
-<li><strong>Have a Path 1 classmate test it.</strong> Did it teach them? Make at least one change from their feedback, and write down what you changed.</li>
+<li><strong>Put it at the top of your home page</strong>, word for word, before anything else on the site. It's the first thing that gets graded.</li>
 </ol>
-<p class="why">What's happening: with the most powerful tools, building something is easy. Building something that teaches correctly is not. You have to understand the concept to know whether the AI got it right.</p>
+<p class="why">What's happening: most people jump straight to a solution. Starting from a proven problem is what separates something people use from something that just looks nice.</p>
+</section>
+
+<section class="block"><h2>Path 2 · Must-haves</h2>
+<p>Your submission is complete only if <strong>every</strong> box is true:</p>
+<ul class="must">
+<li>Your three-line <strong>problem statement</strong>, in your own words, is at the <strong>top of your home page</strong></li>
+<li>Repo is named <code>bmis235-html-4</code></li>
+<li>Live on <strong>Cloudflare</strong> (a <code>.pages.dev</code> or <code>.workers.dev</code> link)</li>
+<li>Your home page links to every tool and ends with a short <strong>"Did it work?"</strong> section</li>
+<li><strong>At least 2 tools</strong> that go straight at your problem (not HTML lessons), each an output you study with or a tool you interact with</li>
+<li>Every tool is <strong>accurate</strong> (you checked it against your class material, not just the AI)</li>
+<li>You actually <strong>used it</strong> to study, and a classmate tested it; you made at least one change from what you learned</li>
+</ul>
+</section>
+
+<section class="block"><h2>Step 2 · Set up</h2><ol>
+<li><strong>Make an empty repo:</strong> <a href="https://github.com/new">github.com/new</a> → name <code>bmis235-html-4</code>, <strong>Public</strong>, check <strong>Add a README file</strong> (it just gives the repo a first file), create.</li>
+<li><strong>Connect Claude Code to it.</strong> You need a paid plan (Claude Pro, or ChatGPT's equivalent). Use Claude Code on the web at claude.ai or in VS Code, and give it access to your <code>bmis235-html-4</code> repo. You describe what you want; it writes the code and commits it, usually as a pull request you approve.</li>
+<li><strong>Connect the repo to Cloudflare.</strong> Free account at <a href="https://dash.cloudflare.com/sign-up">cloudflare.com</a> → <strong>Workers &amp; Pages</strong> → create an application → connect GitHub → pick <code>bmis235-html-4</code>. No build step needed for plain HTML. You'll get a link that updates on every change. Screens look different? Search <em>connect GitHub repo to Cloudflare Pages</em>.</li>
+</ol>
 <div class="callout"><p><strong>Setup tip:</strong> Claude in Chrome (a browser extension) can click through the GitHub and Cloudflare setup screens for you. You type your own usernames and passwords; never paste them into a chat.</p></div>
 </section>
 
-<section class="block"><h2>3 · Your README</h2>
-<p>Replace your <code>README.md</code> with this and fill it in:</p>
-<pre><code># HTML-4: YOUR SITE NAME
-**By:** YOUR NAME (YOUR-GU-USERNAME)
-**Live site:** YOUR CLOUDFLARE LINK
+<section class="block"><h2>Step 3 · Build and test</h2><ol>
+<li><strong>Decide what tools would fix your problem.</strong> At least 2. Write down why each one should help before you ask AI to build it.</li>
+<li><strong>Build it for how you learn:</strong> listening (audio prompts), seeing (diagrams, animations, sliders), story (scenarios), or practice (quizzes, drills).</li>
+<li><strong>Check every tool against your class material.</strong> Use it, try wrong answers, compare to your notes or textbook. If the AI got something wrong, tell it exactly what's wrong and have it fix it.</li>
+<li><strong>Use it for real,</strong> then have a classmate try it. Did it fix the problem the way you said "fixed" would look? Make at least one change from what you learned.</li>
+</ol>
+<p class="why">What's happening: with these tools, building something is easy. Building something you'll actually use, and that's correct, is not. That's the skill: spotting a real problem, deciding what to build, and checking the result.</p>
+</section>
 
-## My path
-Path 2 · Full build, and why I picked it.
+<section class="block"><h2>Step 4 · Finish your home page</h2>
+<p>Everything gets graded from your <strong>live site</strong>, so your home page tells the whole story. Build it in this order (Claude can lay it out, but the words in the first and last parts are yours):</p>
+<pre><code>THE PROBLEM          (top, your three lines, word for word)
+  The problem:
+  How I know it's real:
+  What "fixed" looks like:
 
-## By hand vs by AI
-**I made:** (your HTML-3 site, your decisions, what you asked for…)
-**AI made:** (what Claude built, and which tool)
-**I checked it by:** (how you tested that it works and teaches correctly)
+MY TOOLS             (a link to each tool, one line on why it should help)
 
-## My learning tool
-**Concept it teaches:**
-**Built for how I learn because:**
-**Tested by:** (classmate's first name) **What I changed:**</code></pre>
-<p class="why">Using AI isn't cheating. Hiding what made what is. "How I checked it" is the part an employer would care about most.</p>
+DID IT WORK?         (bottom, your own words)
+  How I used it:
+  Did it fix the problem? How do I know:
+  Tested by (classmate's first name), and what I changed:
+  What I decided vs what AI built:</code></pre>
+<p class="why">Using AI isn't cheating. Hiding what made what is. The top and bottom of this page are the parts only you can write.</p>
 </section>
 
 <section class="block"><h2>Rubric · Path 2</h2>
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
-<tr><td>Learning tool teaches an HTML-1 to HTML-3 concept accurately</td><td class="n">3</td></tr>
-<tr><td>Tested by a Path 1 classmate, with one change from their feedback</td><td class="n">2</td></tr>
-<tr><td>Built for how you learn (explained in README)</td><td class="n">1</td></tr>
+<tr><td><strong>The what:</strong> a real, specific problem, proven with evidence, with a clear "fixed" (top of your home page)</td><td class="n">3</td></tr>
+<tr><td><strong>Did it work:</strong> used for real, tested by a classmate, honest about whether it fixed the problem, one change made</td><td class="n">2</td></tr>
+<tr><td><strong>The how:</strong> 2+ working, accurate tools that go straight at the problem</td><td class="n">2</td></tr>
 <tr><td>Deployed from GitHub through Cloudflare</td><td class="n">1</td></tr>
-<tr><td>README: your path and an honest "by hand vs by AI"</td><td class="n">2</td></tr>
+<tr><td>Home page tells the story: problem at top, tools linked, "Did it work?" at bottom</td><td class="n">1</td></tr>
 <tr><td>Working live link; everything works</td><td class="n">1</td></tr>
 <tr class="total"><td>Total</td><td class="n">10</td></tr>
-</table></section>
+</table>
+<p>No problem statement at the top of your home page, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
+</section>
 </div>
 
-<section class="block"><h2>Make it yours</h2><ul>
-<li>Author comment, <code>&lt;meta name="author"&gt;</code> and footer filled in on every page.</li>
-<li>Commit as you go, with messages that say what changed.</li>
-</ul></section>
-
-<section class="block"><h2>When you're stuck</h2><ol>
+<!-- ======================= EVERYONE ======================= -->
+<section class="block"><h2>Submit</h2><ol>
+<li>Tick every must-have for your path.</li>
+<li>Click every link on every page of your live site.</li>
+<li>In Canvas, paste your <strong>live link</strong> (GitHub Pages for Path 1, Cloudflare for Path 2) and your <strong>repo link</strong>.</li>
+</ol>
+<details class="help"><summary>Stuck? Open this.</summary>
+<ol>
 <li><strong>Say it in one sentence:</strong> "I expected ___, but I see ___."</li>
 <li><strong>Pick one problem.</strong> Find the line or file it's in.</li>
 <li><strong>Search it,</strong> or on Path 2, ask your AI with that exact sentence.</li>
 <li><strong>Change one thing,</strong> commit, check. Didn't work? Undo it.</li>
 </ol>
-<p>Pages not updating? Wait 1–2 minutes and hard refresh. No live link at all? Check <strong>Settings → Pages</strong> again.</p>
+<p>Pages not updating? Wait 1–2 minutes and hard refresh. No live link at all? Check <strong>Settings → Pages</strong> (Path 1) or your Cloudflare project (Path 2).</p>
+</details>
 </section>
-
-<section class="block"><h2>Submit</h2><ol>
-<li>Click every link on every page of your live site.</li>
-<li>In Canvas, paste your <strong>live link</strong> (GitHub Pages for Path 1, Cloudflare for Path 2) and the link to your repo, so your README shows.</li>
-</ol></section>
 
 <div class="next"><a class="btn ghost" href="html-3.html">&larr; HTML-3</a><a class="btn" href="html-4-blocks.html">Block library &rarr;</a></div>
 </main>
