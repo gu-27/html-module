@@ -49,7 +49,7 @@ details.help[open] > summary { margin-bottom: .6rem; }
 <section class="block" id="pick"><h2>Pick your path</h2>
 <div class="paths" role="tablist">
 <button type="button" class="p" role="tab" data-path="by-hand" aria-selected="false"><p class="lvl">No AI</p><h3>Path 1 · By hand</h3><p><strong>You'll turn in:</strong> a complete-looking site, built by hand from your HTML-3 site: a home page plus at least 3 other pages in the menu, 3 blocks from the <span class="u">block library</span>, your brand.</p><span class="go">Show Path 1 steps</span></button>
-<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p><strong>You'll turn in:</strong> a brand-new site, built with Claude Code and hosted on Cloudflare, with tools that help <strong>you</strong> learn something you actually need: another class, a skill, a job.</p><span class="go">Show Path 2 steps</span></button>
+<button type="button" class="p hot" role="tab" data-path="full-build" aria-selected="false"><p class="lvl">Full AI</p><h3>Path 2 · Full build</h3><p><strong>You'll turn in:</strong> a real problem you found in how you learn, and a site you built with AI to solve it. You decide <strong>what</strong>; AI helps with <strong>how</strong>.</p><span class="go">Show Path 2 steps</span></button>
 </div>
 <p class="pickhint">More power means a higher bar. Pick the one you can finish well. You can switch back and forth to compare.</p>
 </section>
@@ -140,59 +140,43 @@ Path 1 · By hand, and why I picked it.
 <!-- ======================= PATH 2 ======================= -->
 <div class="pathpanel" id="full-build" role="tabpanel">
 
-<section class="block"><h2>Path 2 · What you're building</h2>
-<p>A <strong>brand-new site</strong>, separate from HTML-3, that helps <strong>you learn something you actually need</strong>: a class you're taking right now, an exam coming up, a skill for an internship or job. Not HTML. Something real to you.</p>
-<p>Your site holds <strong>at least 2 learning tools</strong>. Each one is one of two kinds:</p>
-<ul>
-<li><strong>An output that helps you learn.</strong> You put something in, it gives you something to study with: paste your notes and get flashcards, pick a chapter and get practice problems, type a topic and get a ready-to-use NotebookLM audio prompt or a one-page study guide.</li>
-<li><strong>A dynamic tool you interact with.</strong> You learn by doing: a quiz that adapts to wrong answers, a calculator that shows every step, a simulation with sliders, a drill that times you.</li>
-</ul>
-<div class="callout warn"><p><strong>Not a "cool site," and not another HTML lesson.</strong> An apartment finder or a travel site doesn't teach you anything. A quiz about HTML tags doesn't solve a problem you have. Pick content from a class or goal you care about.</p></div>
+<section class="block"><h2>Path 2 · This isn't an ordinary assignment</h2>
+<p>AI can build almost anything now. Building is the easy part, and it gets easier every month. What's getting <strong>more</strong> valuable is knowing <strong>what</strong> is worth building: spotting a real pain point, understanding it, and deciding what would actually fix it.</p>
+<p>So this path is graded mostly on the <strong>what</strong>. You'll find a real problem in how you learn (a class, an exam, a skill you need), prove it's real, decide what would solve it, then use AI to build the <strong>how</strong> and test whether it worked.</p>
+<p>There are no examples here on purpose. Examples become the answer, and the answer has to come from your problem, not ours.</p>
+<div class="callout warn"><p><strong>The easy route won't score well.</strong> A polished site that solves a made-up or shallow problem earns few points. A rough site that clearly solves a real problem you proved earns most of them.</p></div>
 </section>
 
-<section class="block"><h2>Step 0 · Find your problem</h2>
-<p>Spend 10 minutes on this before you build anything. Answer on paper:</p>
+<section class="block"><h2>Step 1 · Find your problem (no AI)</h2>
+<p>Do this step <strong>without AI</strong>. It's the part AI can't do for you, and it's the part that's graded most.</p>
 <ol>
-<li>Which class is hardest for you this semester? What exactly is hard: memorizing, formulas, practice, understanding why?</li>
-<li>What's your next exam, project or interview? What would you study with if someone built it for you?</li>
-<li>How do you learn best: listening, seeing, practicing, or a story?</li>
-</ol>
-<p><strong>Ideas to steal and make yours:</strong></p>
+<li><strong>Notice.</strong> For a few days, pay attention to where learning is painful: what you avoid, where you lose time, what you keep getting wrong, what you'd pay someone to fix.</li>
+<li><strong>Pick one pain point</strong> and write a problem statement in your own words:
 <ul>
-<li><em>Accounting:</em> a journal-entry drill that gives you a transaction and checks your debits and credits.</li>
-<li><em>Finance:</em> a time-value-of-money calculator that shows each step, with sliders for rate and years.</li>
-<li><em>Economics:</em> a supply and demand graph you drag, showing what happens to price and quantity.</li>
-<li><em>Statistics:</em> a sampling simulator that shows the distribution changing as you add samples.</li>
-<li><em>Marketing or management:</em> paste your lecture notes, get flashcards and a practice quiz.</li>
-<li><em>A language class:</em> a vocabulary drill with spaced repetition that remembers what you missed.</li>
-<li><em>Job prep:</em> an interview-question trainer for your field, with a timer and a self-score.</li>
-</ul>
-<details class="help"><summary>Stuck for an idea? Have Claude interview you.</summary>
-<p>Paste this into Claude chat (not Claude Code) and answer its questions:</p>
-<pre><code>Interview me, one question at a time, to find a learning tool I should
-build for myself. Ask about my classes this semester, what's hardest,
-my next exam or project, and how I learn best. After 5-6 questions,
-suggest 3 tools I could build as a simple website: each one either
-gives me something to study with, or lets me practice interactively.
-Keep each idea to 2 sentences.</code></pre>
-<p class="why">What's happening: you're using chat for what it's best at, thinking. You decide which idea is worth building; then Claude Code builds it.</p>
-</details>
+<li><strong>The problem:</strong> what exactly is hard, in which class or goal?</li>
+<li><strong>How I know it's real:</strong> evidence, such as a grade, hours lost, the same mistake on three quizzes.</li>
+<li><strong>What "fixed" looks like:</strong> how you'd know a tool helped.</li>
+</ul></li>
+<li><strong>Submit your problem statement in Canvas</strong> before you build anything. You'll get it approved or sent back with questions. Don't start building until it's approved.</li>
+</ol>
+<p class="why">What's happening: most people jump straight to a solution. Starting from a proven problem is what separates something people use from something that just looks nice.</p>
 </section>
 
 <section class="block"><h2>Path 2 · Must-haves</h2>
 <p>Your submission is complete only if <strong>every</strong> box is true:</p>
 <ul class="must">
+<li>Your <strong>problem statement was approved</strong> before you built</li>
 <li>Repo is named <code>bmis235-html-4</code></li>
 <li>Live on <strong>Cloudflare</strong> (a <code>.pages.dev</code> or <code>.workers.dev</code> link)</li>
-<li>A home page that says what you're learning, which class or goal it's for, and links to every tool</li>
-<li><strong>At least 2 learning tools</strong> for content you actually need (not HTML), each an output you study with or a tool you interact with</li>
+<li>A home page that states your problem and links to every tool</li>
+<li><strong>At least 2 tools</strong> that go straight at your problem (not HTML lessons), each an output you study with or a tool you interact with</li>
 <li>Every tool is <strong>accurate</strong> (you checked it against your class material, not just the AI)</li>
 <li>You actually <strong>used it</strong> to study, and a classmate tested it; you made at least one change from what you learned</li>
 <li>README filled in, including "by hand vs by AI"</li>
 </ul>
 </section>
 
-<section class="block"><h2>Step 1 · Set up</h2><ol>
+<section class="block"><h2>Step 2 · Set up (once approved)</h2><ol>
 <li><strong>Make an empty repo:</strong> <a href="https://github.com/new">github.com/new</a> → name <code>bmis235-html-4</code>, <strong>Public</strong>, check <strong>Add a README file</strong>, create.</li>
 <li><strong>Connect Claude Code to it.</strong> You need a paid plan (Claude Pro, or ChatGPT's equivalent). Use Claude Code on the web at claude.ai or in VS Code, and give it access to your <code>bmis235-html-4</code> repo. You describe what you want; it writes the code and commits it, usually as a pull request you approve.</li>
 <li><strong>Connect the repo to Cloudflare.</strong> Free account at <a href="https://dash.cloudflare.com/sign-up">cloudflare.com</a> → <strong>Workers &amp; Pages</strong> → create an application → connect GitHub → pick <code>bmis235-html-4</code>. No build step needed for plain HTML. You'll get a link that updates on every change. Screens look different? Search <em>connect GitHub repo to Cloudflare Pages</em>.</li>
@@ -200,16 +184,16 @@ Keep each idea to 2 sentences.</code></pre>
 <div class="callout"><p><strong>Setup tip:</strong> Claude in Chrome (a browser extension) can click through the GitHub and Cloudflare setup screens for you. You type your own usernames and passwords; never paste them into a chat.</p></div>
 </section>
 
-<section class="block"><h2>Step 2 · Build your learning tools</h2><ol>
-<li><strong>Pick 2+ tools</strong> from your Step 0 answers.</li>
+<section class="block"><h2>Step 3 · Build and test</h2><ol>
+<li><strong>Decide what tools would fix your problem.</strong> At least 2. Write down why each one should help before you ask AI to build it.</li>
 <li><strong>Build it for how you learn:</strong> listening (audio prompts), seeing (diagrams, animations, sliders), story (scenarios), or practice (quizzes, drills).</li>
 <li><strong>Check every tool against your class material.</strong> Use it, try wrong answers, compare to your notes or textbook. If the AI got something wrong, tell it exactly what's wrong and have it fix it.</li>
-<li><strong>Use it to actually study,</strong> then have a classmate try it. Make at least one change from what you both learned, and write down what you changed.</li>
+<li><strong>Use it for real,</strong> then have a classmate try it. Did it fix the problem the way you said "fixed" would look? Make at least one change from what you learned.</li>
 </ol>
 <p class="why">What's happening: with these tools, building something is easy. Building something you'll actually use, and that's correct, is not. That's the skill: spotting a real problem, deciding what to build, and checking the result.</p>
 </section>
 
-<section class="block"><h2>Step 3 · Your README</h2>
+<section class="block"><h2>Step 4 · Your README</h2>
 <p>Replace your <code>README.md</code> with this and fill it in:</p>
 <pre><code># HTML-4: YOUR SITE NAME
 **By:** YOUR NAME (YOUR-GU-USERNAME)
@@ -219,37 +203,39 @@ Keep each idea to 2 sentences.</code></pre>
 Path 2 · Full build, and why I picked it.
 
 ## The problem I'm solving
-**Class or goal:** (which class, exam, skill or job)
-**What's hard about it:**
-**Built for how I learn because:**
+**The problem:** (your approved problem statement)
+**How I know it's real:**
+**What "fixed" looks like:**
 
 ## My learning tools
-**Tool 1:** (name): what it does, and how it helps me learn
-**Tool 2:** (name): what it does, and how it helps me learn
+**Tool 1:** (name): what it does, and why it should fix the problem
+**Tool 2:** (name): what it does, and why it should fix the problem
 
 ## By hand vs by AI
-**I decided:** (what to build, the concepts, how it should teach)
+**I decided:** (the problem, what would fix it, what to build)
 **AI made:** (what Claude built)
 **I checked it by:** (how you tested that it works and teaches correctly)
 
 ## Did it work?
-**How I used it to study:**
-**Tested by:** (classmate's first name) **What I changed:**</code></pre>
+**How I used it:**
+**Did it fix the problem? How do I know:**
+**Tested by:** (classmate's first name) **What I changed:**
+**What I'd build next:**</code></pre>
 <p class="why">Using AI isn't cheating. Hiding what made what is. "How I checked it" is the part an employer would care about most.</p>
 </section>
 
 <section class="block"><h2>Rubric · Path 2</h2>
 <table class="rubric">
 <tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
-<tr><td>2+ learning tools for content you actually need (not HTML), accurate and working</td><td class="n">3</td></tr>
-<tr><td>Used to study and tested by a classmate, with one change from what you learned</td><td class="n">2</td></tr>
-<tr><td>Solves a real learning problem of yours, built for how you learn (README)</td><td class="n">1</td></tr>
+<tr><td><strong>The what:</strong> a real, specific problem, proven with evidence, with a clear "fixed" (approved before building)</td><td class="n">3</td></tr>
+<tr><td><strong>Did it work:</strong> used for real, tested by a classmate, honest about whether it fixed the problem, one change made</td><td class="n">2</td></tr>
+<tr><td><strong>The how:</strong> 2+ working, accurate tools that go straight at the problem</td><td class="n">2</td></tr>
 <tr><td>Deployed from GitHub through Cloudflare</td><td class="n">1</td></tr>
-<tr><td>README: the problem, your tools, "by hand vs by AI", did it work</td><td class="n">2</td></tr>
+<tr><td>README: problem, tools, "by hand vs by AI", did it work</td><td class="n">1</td></tr>
 <tr><td>Working live link; everything works</td><td class="n">1</td></tr>
 <tr class="total"><td>Total</td><td class="n">10</td></tr>
 </table>
-<p>Not a learning tool for something you need, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
+<p>No approved problem, or missing a must-have? The submission is incomplete and comes back to you to fix.</p>
 </section>
 </div>
 
