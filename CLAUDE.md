@@ -33,19 +33,20 @@ Professor John Correia's HTML module (Gonzaga, BMIS 235, business students, no p
    first then copy it to every page, `styles.css` as "your brand" (3 styles, one commit each), one outside + one
    mailto link. **Part 7:** paste an AI-built interactive graphic into the empty `<div class="showcase">` on the home
    page using a provided prompt (one block, vanilla JS, every CSS rule prefixed `.showcase`). 10 pts.
-4. **HTML-4 · Final, "Your Site, Your Path":** copy the HTML-3 site into a new `bmis235-html-4` repo via
-   github.com/new/import, then pick **one of two paths** (decided by John 2026-11-19; the old "Mix" path is gone).
-   The instructions page shows two clickable path cards; only the chosen path's steps, README and rubric appear
-   (`.pathpanel`, links `html-4.html#by-hand` / `#full-build`).
-   - **Path 1 By hand:** 3 blocks from the block library, 4+ pages, 3 new styles.
-   - **Path 2 Full build:** Claude Code + GitHub + Cloudflare; must build a *learning tool* that teaches an
-     HTML-1–3 concept, built for how the student learns, tested by a Path 1 classmate.
-   - Each path's rubric = 7 path pts + README 2 + working live link 1 = 10.
-   - Import-error help: Fix 1 (use the real repo address `github.com/user/repo`, not the `github.io` live link;
-     replace the capital-letter placeholders), Fix 2 (check "Template repository" on the HTML-3 repo, then
-     "Use this template"), Fix 3 (Download ZIP → upload into a new repo). A failed import leaves a broken
-     `bmis235-html-4` that must be deleted first. (John briefly asked to remove "the second option"; he meant the
-     Mix path, not Fix 2. Fix 2 was restored at his request.)
+4. **HTML-4 · Final, "Your Site, Your Path":** two paths (decided 2026-11-19, reworked 2026-11-28 after weak
+   submissions). Two clickable path cards; only the chosen path's content shows (`.pathpanel`, `#by-hand` / `#full-build`).
+   - **Path 1 By hand:** copy HTML-3 into `bmis235-html-4` (github.com/new/import; import fixes 1–3 collapsed in a
+     `<details>`), then a *complete-looking* site: home + 3 or more linked pages, real content, descriptive file names,
+     3 rewritten library blocks, 3 styles. Bare/thin pages lose points. README. John grades by reading their code.
+   - **Path 2 Full build:** a brand-new site (NOT built on HTML-3) that solves a real learning problem of the
+     student's: a specific class, a concept they struggled with, or a concrete goal. **Graded on the "what"**: framed
+     openly as "not an ordinary assignment"; Step 1 is a 3-line problem statement written without AI (problem / how I
+     know it's real / what "fixed" looks like) placed **at the top of their home page**; 2+ tools built with Claude Code,
+     hosted on Cloudflare; a "Did it work?" section at the bottom of the home page. **No examples on purpose** (John:
+     examples become the answer). No README needed; graded from the live link. Rubric: what 3, did it work 2, how 2,
+     Cloudflare 1, home page 1, live link 1.
+   - John's lesson from the first batch: students took the easy route (HTML quizzes, an unrelated "cool" app). AI makes
+     the *how* easy; the assignment should reward finding the *what*. Don't add idea lists or guided examples.
 
 ## HTML-4 deck (32 slides) flow
 
@@ -83,6 +84,14 @@ slides → README → get started → import error: two fixes → grading → tr
 - **Verify deploys** with `gh run list -R gu-27/html-module -L 1` (wait for the HEAD sha to show `completed success`).
   The container cannot fetch `*.github.io` directly. GitHub GraphQL is blocked here; use `gh api` REST.
 - Repo visibility changes can't be done via API from here; they need John in the browser (GitHub asks him to verify).
+
+## Also open
+- **Final project for the course** (John, 2026-11-28): replacing the old group project (students summarized their
+  field, too easy now). Discussed: keep groups but have them find a real pain point in their field by talking to
+  people in it, then build a solution; or continue individually. Undecided.
+- The deck (`slides/html-4.html`) still needs its Path 2, "Get started" and grading slides updated to the reworked
+  HTML-4. Review branch `html4-deck-review` holds unmerged deck work (slide 19 click build; John's four diagrams
+  redrawn natively).
 
 ## Open request from John on 2026-11-19 (items 2–3 not started)
 
