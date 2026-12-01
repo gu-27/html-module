@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="John Correia">
+<title>Be a Curious Problem Solver · BMIS 235 Final</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.types { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.types .t { border: 2px solid #141413; border-radius: 12px; padding: 1rem 1.1rem; background: #fff; }
+.types .t.hot { background: #fbe3d9; }
+.types .t .lvl { font: 700 .75rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0; }
+.types .t h3 { margin: .25rem 0 .4rem; }
+.types .t p { margin: 0; font-size: .95rem; }
+.timeline { list-style: none; padding: 0; margin: 1rem 0; }
+.timeline li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid #e3e3e3; }
+.timeline li:first-child { border-top: 0; }
+.timeline .when { font: 700 .85rem ui-monospace, monospace; color: #c2410c; }
+.timeline .when span { display: block; color: var(--muted); font-weight: 400; }
+.beats { counter-reset: beat; list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .8rem; }
+.beats li { counter-increment: beat; border: 2px solid #141413; border-radius: 12px; padding: .9rem 1rem .9rem 3.6rem; position: relative; background: #fff; }
+.beats li::before { content: counter(beat); position: absolute; left: 1rem; top: .85rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #D97757; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.beats li span { display: block; color: var(--muted); font-size: .9rem; }
+.must { list-style: none; padding-left: 0; }
+.must li { position: relative; padding: .35rem 0 .35rem 2rem; }
+.must li::before { content: ""; position: absolute; left: 0; top: .55rem; width: 1.1rem; height: 1.1rem; border: 2px solid #141413; border-radius: 4px; background: #fff; }
+details.help { margin-top: 1rem; border: 2px solid #c3c9d2; border-radius: 10px; padding: .6rem 1rem; background: #fafafa; }
+details.help > summary { cursor: pointer; font-weight: 700; }
+details.help[open] > summary { margin-bottom: .6rem; }
+.date { background: #fde68a; padding: 0 .3rem; border-radius: 4px; font-weight: 700; }
+@media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: .2rem; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="index.html">BMIS 235 · HTML Module</a>
+  <nav class="nav"><a href="index.html">Start</a><a href="html-1.html">HTML-1</a><a href="html-2.html">HTML-2</a><a href="html-3.html">HTML-3</a><a href="html-4.html">HTML-4</a><a href="final-project.html" class="on">Final</a></nav>
+</div></div>
+<main class="wrap">
+
+<div class="hero">
+<p class="kicker">BMIS 235 · Final Project</p>
+<h1>Be a Curious Problem Solver</h1>
+<p class="lede">Find a real problem in your world, build a working solution with AI, and pitch it in two minutes at the final.</p>
+<div class="meta"><span class="pill">Individual</span><span class="pill">2½ weeks</span><span class="pill">2-minute pitch at the final</span></div>
+</div>
+
+<section class="block"><h2>This isn't an ordinary project</h2>
+<p>You now have the same setup professionals use: Claude Code to build, GitHub to hold your work, Cloudflare to put it live. AI can build almost anything you can describe, and building gets easier every month.</p>
+<p>So what will matter more than ever is knowing <strong>what</strong> to build. Spotting a real problem, understanding it, and deciding what would actually fix it. That's what this project is about, and that's what most of your grade is on.</p>
+<p>There are no example projects on this page on purpose. Examples become the answer, and the answer has to come from <strong>your</strong> world.</p>
+<div class="callout warn"><p><strong>The easy route won't score well.</strong> A polished site that solves a made-up or shallow problem earns few points. A simpler site that clearly fixes a real problem you found earns most of them.</p></div>
+</section>
+
+<section class="block"><h2>1 · Where to look</h2>
+<p>Look for something that's slow, annoying, confusing, repeated or done by hand, somewhere you actually spend time:</p>
+<ul>
+<li><strong>Your major</strong> or a class</li>
+<li><strong>A job</strong> you have or have had</li>
+<li><strong>A team, sport or club</strong></li>
+<li><strong>A hobby or passion</strong></li>
+<li><strong>A family business</strong> or someone you know who runs one</li>
+<li><strong>A personal goal</strong></li>
+</ul>
+<p class="why">What's happening: these are places to look, not answers. Pay attention for a few days. The best problems usually sound small out loud: "every week we ____ by hand," "nobody can ever find ____," "I keep forgetting ____."</p>
+</section>
+
+<section class="block"><h2>2 · What kind of fix</h2>
+<p>Your solution should do one of three things:</p>
+<div class="types">
+<div class="t"><p class="lvl">Automation</p><h3>Save someone time</h3><p>Takes a task people do by hand and does it for them, or makes it much faster.</p></div>
+<div class="t"><p class="lvl">Analytics</p><h3>Show something</h3><p>Takes information people have and makes it visible, so they see what they couldn't before.</p></div>
+<div class="t"><p class="lvl">AI</p><h3>Help someone think or decide</h3><p>Helps a person understand, choose, plan or learn something faster or better.</p></div>
+</div>
+</section>
+
+<section class="block"><h2>3 · Timeline</h2>
+<ul class="timeline">
+<li><div class="when">Week 1<span>by <span class="date">[FRI DATE]</span></span></div><div><strong>Find your problem.</strong> No AI for this part. Submit one line in Canvas: <em>"The problem I'm solving is ____ for ____."</em> This runs in the background while we cover privacy and security.</div></li>
+<li><div class="when">Week 2</div><div><strong>Set up and build.</strong> New repo, Claude Code, Cloudflare. You decide what to build; Claude Code builds it.</div></li>
+<li><div class="when">Last few days</div><div><strong>Use it and fix it.</strong> Try it on the real problem. Have someone it's for try it. Fix what doesn't work.</div></li>
+<li><div class="when">Link due<span><span class="date">[DATE]</span></span></div><div><strong>Submit your live link in Canvas.</strong> It's checked right after the deadline (see below).</div></li>
+<li><div class="when">Final exam<span><span class="date">[DATE]</span></span></div><div><strong>Two-minute pitch</strong> in front of the class.</div></li>
+</ul>
+</section>
+
+<section class="block"><h2>4 · Build it</h2>
+<ol>
+<li><strong>Make a new repo</strong> for this project on GitHub, Public.</li>
+<li><strong>Connect Claude Code</strong> to it, and connect the repo to <strong>Cloudflare</strong> so it goes live on every change.</li>
+<li><strong>Top of your home page:</strong> your problem in three lines, in your own words:
+<ul>
+<li><strong>The problem:</strong> what's slow, broken or missing, and for whom?</li>
+<li><strong>How I found it:</strong> what you noticed, and how you know it's real.</li>
+<li><strong>What "fixed" looks like:</strong> how you'd know your solution worked.</li>
+</ul></li>
+<li><strong>Your name in the footer</strong> of the home page.</li>
+</ol>
+<details class="help"><summary>Need the setup steps again? Open this.</summary>
+<p>The setup is the same as HTML-4 Path 2: an empty repo, Claude Code connected to it, and Cloudflare <strong>Workers &amp; Pages</strong> connected to your GitHub. See <a href="html-4.html#full-build">HTML-4 → Path 2 → Step 2 · Set up</a>. Claude in Chrome can click through the setup screens for you; type your own usernames and passwords, never paste them into a chat.</p>
+</details>
+</section>
+
+<section class="block"><h2>5 · Your live link</h2>
+<p>After the link deadline, every submitted link is checked automatically:</p>
+<ul class="must">
+<li>It <strong>loads</strong></li>
+<li>It's on a real host: <code>.pages.dev</code>, <code>.workers.dev</code> or <code>.github.io</code></li>
+<li><strong>Your name</strong> is on the home page</li>
+</ul>
+<p>Links that pass go on the class presentation board. <strong>The check right after the deadline decides your working-link points.</strong> There's a second check the night before the final, but only so the board works on the day; it doesn't change your points.</p>
+</section>
+
+<section class="block"><h2>6 · The pitch: two minutes, three beats</h2>
+<p>On the final, your site will be up on the board. You walk up, click your name, and talk:</p>
+<ol class="beats">
+<li><strong>The curiosity</strong><span>How did you find this problem, and what is it? (about 40 seconds)</span></li>
+<li><strong>The solution</strong><span>Show it working on the real problem. (about 40 seconds)</span></li>
+<li><strong>The hardest part</strong><span>What was hardest, and how did you get through it? (about 40 seconds)</span></li>
+</ol>
+<p class="why">What's happening: at two minutes each, the whole class fits in one session. Practice once out loud with a timer. Two minutes goes fast.</p>
+</section>
+
+<section class="block"><h2>Rubric</h2>
+<table class="rubric">
+<tr><th>Criteria</th><th style="text-align:right">Pts</th></tr>
+<tr><td><strong>The what:</strong> a real, specific problem you found, with how you found it and what "fixed" looks like (top of your home page)</td><td class="n">30</td></tr>
+<tr><td><strong>The how:</strong> a working solution that actually addresses your problem (automation, analytics or AI)</td><td class="n">30</td></tr>
+<tr><td><strong>The pitch:</strong> curiosity, solution, hardest part, in two minutes</td><td class="n">30</td></tr>
+<tr><td><strong>Working live link</strong> at the deadline check, with your name on the home page</td><td class="n">10</td></tr>
+<tr class="total"><td>Total</td><td class="n">100</td></tr>
+</table>
+</section>
+
+<section class="block"><h2>Submit</h2><ol>
+<li>By <span class="date">[FRI DATE]</span>: your one-line problem in Canvas.</li>
+<li>By <span class="date">[DATE]</span>: your live link in Canvas.</li>
+<li>At the final: your two-minute pitch.</li>
+</ol>
+<details class="help"><summary>Stuck? Open this.</summary>
+<ol>
+<li><strong>Say it in one sentence:</strong> "I expected ___, but I see ___."</li>
+<li><strong>Pick one problem</strong> at a time.</li>
+<li><strong>Ask Claude</strong> with that exact sentence, or search it.</li>
+<li><strong>Change one thing,</strong> check, and undo it if it didn't help.</li>
+</ol>
+</details>
+</section>
+
+</main>
+<div class="wrap"><footer>BMIS 235 · Professor Correia · Built with plain HTML and CSS, the same tools you're learning.</footer></div>
+</body>
+</html>
