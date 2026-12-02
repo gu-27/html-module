@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="John Correia">
+<title>Problem Explorer · BMIS 235</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root { --orange: #D97757; --orange-soft: #fbe3d9; --black: #141413; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: st; }
+.steps li { counter-increment: st; border: 2px solid var(--black); border-radius: 12px; padding: .7rem .9rem .7rem 2.9rem; position: relative; background: #fff; font-size: .92rem; }
+.steps li::before { content: counter(st); position: absolute; left: .8rem; top: .7rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+.steps li b { display: block; }
+
+/* matrix */
+.matrix { display: grid; grid-template-columns: 9rem repeat(4, 1fr); gap: .5rem; margin-top: 1rem; }
+.mx-h { padding: .4rem .5rem; }
+.mx-h .lens { font: 700 .72rem ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mx-h .q { font-weight: 800; font-size: 1rem; line-height: 1.25; }
+.mx-r { display: flex; flex-direction: column; justify-content: center; padding: .4rem .2rem; }
+.mx-r b { font-size: 1rem; }
+.mx-r span { font-size: .8rem; color: var(--muted); }
+.cell { font: inherit; text-align: left; border: 2px solid var(--black); border-radius: 12px; background: #fff; padding: .7rem .75rem; min-height: 5.4rem; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: .4rem; transition: transform .1s, background .15s; }
+.cell:hover { transform: translateY(-2px); }
+.cell .ct { font-weight: 700; font-size: .9rem; line-height: 1.25; }
+.cell .meta { font: 600 .72rem ui-monospace, monospace; color: var(--muted); }
+.cell.seen { background: #f6f3ee; }
+.cell.has { background: var(--orange-soft); }
+.cell.on { outline: 4px solid var(--orange); outline-offset: 2px; }
+
+.progress { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; margin-top: 1rem; font-size: .9rem; }
+.bar { flex: 1 1 200px; height: .6rem; background: #eee; border-radius: 99px; overflow: hidden; border: 1px solid #ddd; }
+.bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .3s; }
+.rows-ok span { margin-right: .7rem; color: var(--muted); }
+.rows-ok span.ok { color: var(--black); font-weight: 700; }
+
+/* explore panel */
+#panel { scroll-margin-top: 1rem; }
+#panel[hidden] { display: none; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.badge { display: inline-block; font: 700 .72rem ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase; border: 2px solid var(--black); border-radius: 999px; padding: .1rem .55rem; background: #fff; margin-right: .3rem; }
+.badge.o { background: var(--orange-soft); }
+.prompts { margin: .8rem 0; padding-left: 1.2rem; }
+.prompts li { margin: .45rem 0; }
+.addrow { display: flex; gap: .5rem; margin-top: .6rem; }
+.addrow textarea { flex: 1; font: inherit; border: 2px solid var(--black); border-radius: 10px; padding: .55rem .7rem; min-height: 3.2rem; resize: vertical; }
+.btnx { font: 700 .9rem system-ui, sans-serif; border: 2px solid var(--black); border-radius: 10px; padding: .5rem .9rem; background: var(--black); color: #fff; cursor: pointer; }
+.btnx.ghost { background: #fff; color: var(--black); }
+.btnx:disabled { opacity: .4; cursor: not-allowed; }
+.notes { list-style: none; padding: 0; margin: .8rem 0 0; }
+.notes li { display: flex; gap: .6rem; align-items: flex-start; border-top: 1px solid var(--line); padding: .55rem 0; }
+.notes li p { flex: 1; margin: 0; }
+.ico { border: 0; background: none; cursor: pointer; font-size: 1.15rem; line-height: 1; padding: .15rem; color: var(--muted); }
+.ico.star.on { color: var(--orange); }
+.nav-cells { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* evaluate */
+.locked { border: 2px dashed #c3c9d2; border-radius: 12px; padding: 1rem; color: var(--muted); }
+.locked a { cursor: pointer; }
+.cand { border: 2px solid var(--black); border-radius: 12px; padding: 1rem; margin-top: 1rem; background: #fff; }
+.cand.picked { outline: 4px solid var(--orange); outline-offset: 2px; }
+.cand h3 { margin: .4rem 0 .6rem; font-size: 1.05rem; }
+.crit { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: center; margin: .5rem 0; }
+.crit label { font-size: .92rem; }
+.crit label span { display: block; color: var(--muted); font-size: .8rem; }
+.dots { display: flex; gap: .25rem; }
+.dots button { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--black); background: #fff; font: 700 .8rem system-ui; cursor: pointer; }
+.dots button.on { background: var(--orange); color: #fff; }
+.touch { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+.touch button { font: 600 .78rem system-ui; border: 2px solid var(--black); border-radius: 999px; padding: .2rem .6rem; background: #fff; cursor: pointer; }
+.touch button.on { background: var(--black); color: #fff; }
+.deep { font-size: .85rem; margin-top: .4rem; color: var(--orange); font-weight: 700; }
+.honest { margin-top: .8rem; padding: .7rem .9rem; background: #f6f3ee; border-radius: 10px; font-size: .9rem; }
+.honest label { display: flex; gap: .5rem; align-items: flex-start; margin: .3rem 0; cursor: pointer; }
+.cand-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; }
+
+/* statement */
+.stmt label { display: block; font-weight: 700; margin-top: .8rem; }
+.stmt label span { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.stmt textarea { width: 100%; box-sizing: border-box; font: inherit; border: 2px solid var(--black); border-radius: 10px; padding: .55rem .7rem; min-height: 3.2rem; resize: vertical; margin-top: .3rem; }
+.saved { font-size: .8rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .matrix { grid-template-columns: 1fr; }
+  .mx-h { display: none; }
+  .mx-r { margin-top: .8rem; }
+  .cell .ct::before { content: attr(data-lens) " · "; font: 700 .7rem ui-monospace, monospace; text-transform: uppercase; color: var(--muted); }
+  .crit { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="index.html">BMIS 235 · HTML Module</a>
+  <nav class="nav"><a href="index.html">Start</a><a href="html-1.html">HTML-1</a><a href="html-2.html">HTML-2</a><a href="html-3.html">HTML-3</a><a href="html-4.html">HTML-4</a><a href="final-project.html">Final</a><a href="problem-explorer.html" class="on">Explorer</a></nav>
+</div></div>
+<main class="wrap">
+
+<div class="hero">
+<p class="kicker">Be a curious problem solver</p>
+<h1>Problem Explorer</h1>
+<p class="lede">A map for finding problems worth solving. The first problem you think of is usually the easiest one, not the best one. Explore first. Choose later.</p>
+</div>
+
+<section class="block"><h2>How it works</h2>
+<ol class="steps">
+<li><b>Explore</b>Open boxes across all three rows. Read the questions. Think.</li>
+<li><b>Notice</b>Write down every problem you see, in your own words. No AI.</li>
+<li><b>Evaluate</b>Shortlist your best few and test them against each other.</li>
+<li><b>Choose</b>Pick one and write your three-line problem statement.</li>
+</ol>
+<p class="why">What's happening: the grid is a lens, not a filing cabinet. A problem can show up in more than one box, and that's a good sign. Problems that touch several boxes usually run deeper. Your notes stay in this browser on this device; use "Copy my notes" to keep them anywhere else.</p>
+</section>
+
+<section class="block" id="map"><h2>1 · Explore the map</h2>
+<p>Rows are <strong>whose</strong> problem it is. Columns are <strong>where</strong> it lives. Click any box.</p>
+<div class="matrix" id="matrix" role="grid" aria-label="Problem map"></div>
+<div class="progress">
+  <span id="pcount">0 of 12 boxes explored</span>
+  <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+  <span class="rows-ok" id="prows"></span>
+</div>
+</section>
+
+<section class="block" id="panel" hidden aria-live="polite"></section>
+
+<section class="block" id="evaluate"><h2>2 · Evaluate your shortlist</h2>
+<div id="evalBody"></div>
+</section>
+
+<section class="block stmt" id="statement"><h2>3 · Your problem statement</h2>
+<p>Three lines, your own words. This goes at the top of your home page.</p>
+<label for="s1">The problem <span>What's slow, broken or missing, and for whom?</span></label>
+<textarea id="s1"></textarea>
+<label for="s2">How I found it <span>What you noticed, and how you know it's real.</span></label>
+<textarea id="s2"></textarea>
+<label for="s3">What "fixed" looks like <span>How you'd know your solution worked.</span></label>
+<textarea id="s3"></textarea>
+<div class="cand-foot">
+  <span class="saved" id="savedNote"></span>
+  <span>
+    <button class="btnx ghost" type="button" id="copyNotes">Copy my notes</button>
+    <button class="btnx" type="button" id="copyStmt">Copy statement</button>
+  </span>
+</div>
+</section>
+
+<div class="next"><a class="btn ghost" href="final-project.html">&larr; Final project</a></div>
+</main>
+<div class="wrap"><footer>BMIS 235 · Professor Correia · Built with plain HTML, CSS and JavaScript.</footer></div>
+
+<script>
+(function () {
+  const ROWS = [
+    { id: "me", name: "Me", sub: "my own problems", who: "you" },
+    { id: "other", name: "Another person", sub: "someone I know", who: "they" },
+    { id: "group", name: "A collective", sub: "a team, club, business, community", who: "the group" }
+  ];
+  const LENSES = [
+    { id: "mind", name: "Mind", short: "Know", q: "What do they know?" },
+    { id: "body", name: "Body", short: "Operate", q: "How do things run?" },
+    { id: "craft", name: "Craft", short: "Can do", q: "What can they do?" },
+    { id: "spirit", name: "Spirit", short: "Why", q: "Why does it matter?" }
+  ];
+  const CELL_TITLE = {
+    "me-mind": "What don't I understand?",
+    "me-body": "How does my day actually run?",
+    "me-craft": "What can't I do yet?",
+    "me-spirit": "Why does it matter to me?",
+    "other-mind": "What don't they understand?",
+    "other-body": "How does their day actually run?",
+    "other-craft": "What can't they do yet?",
+    "other-spirit": "What matters to them?",
+    "group-mind": "What doesn't the group know?",
+    "group-body": "How does the group actually run?",
+    "group-craft": "What can't the group deliver?",
+    "group-spirit": "What is the group for?"
+  };
+  const PROMPTS = {
+    "me-mind": [
+      "Where do you feel lost, confused or unsure, even after trying?",
+      "What do you keep having to look up, re-learn or ask about?",
+      "What decision have you been putting off because you don't know enough?",
+      "When do your own thoughts, emotions or stress get in the way of seeing clearly?"
+    ],
+    "me-body": [
+      "What do you do by hand, over and over, every week?",
+      "Where does your time go that you wish it didn't?",
+      "What keeps slipping: money, sleep, deadlines, plans with people?",
+      "What do you track in your head that keeps falling out of it?"
+    ],
+    "me-craft": [
+      "What skill would change your next year if you had it?",
+      "What do you practice but don't seem to get better at?",
+      "What do you avoid because you're not good at it yet?",
+      "What do people ask you to do that you can't quite do well?"
+    ],
+    "me-spirit": [
+      "What do you care about that you never make time for?",
+      "Where does your effort feel pointless, and why?",
+      "What would make the work you do feel worth it?",
+      "What do you want to be known for, and what's in the way?"
+    ],
+    "other-mind": [
+      "Who do you know who keeps asking the same question?",
+      "Where does someone close to you get confused or overwhelmed?",
+      "What do they wish someone had explained to them sooner?",
+      "What do they decide by guessing because they don't have the information?"
+    ],
+    "other-body": [
+      "What eats up their time every week?",
+      "What do they track on paper, in texts, or not at all?",
+      "Where do they struggle to coordinate with other people?",
+      "What do they complain about doing, over and over?"
+    ],
+    "other-craft": [
+      "What are they trying to get better at?",
+      "Where do they get stuck when they practice or learn?",
+      "What job or opportunity is just out of their reach, and what skill is missing?",
+      "What do they rely on someone else to do for them?"
+    ],
+    "other-spirit": [
+      "What do they care about most, and are they getting to do it?",
+      "Where do they feel stuck, unseen or unmotivated?",
+      "What would make their effort feel worth it?",
+      "What do they want, that they haven't said out loud?"
+    ],
+    "group-mind": [
+      "What does this group not know that it should?",
+      "Where is important information scattered, lost or stuck in one person's head?",
+      "What decisions does it make by guessing?",
+      "What do new members have to figure out on their own?"
+    ],
+    "group-body": [
+      "What process is slow, manual or easy to get wrong?",
+      "Where do handoffs between people break down?",
+      "What gets tracked in spreadsheets, group chats or memory?",
+      "Where does money, time or effort leak out?"
+    ],
+    "group-craft": [
+      "What can't this group deliver as well as it wants to?",
+      "What does it do worse than others like it?",
+      "What skill walks out the door when someone leaves?",
+      "What would it offer if it could?"
+    ],
+    "group-spirit": [
+      "Does everyone agree on what this group is for?",
+      "Where do people's effort and the group's purpose drift apart?",
+      "What would make members proud to be part of it?",
+      "Who is it supposed to serve, and is it serving them?"
+    ]
+  };
+  const CRIT = [
+    { id: "real", name: "How real is it?", hint: "Do you have evidence, or just a hunch?" },
+    { id: "matters", name: "How much does it matter?", hint: "How often, how painful, for how many people?" },
+    { id: "close", name: "How close can you get?", hint: "Can you watch it happen or talk to people who have it?" },
+    { id: "test", name: "Can a fix be tested in two weeks?", hint: "Could you build something small and see if it helps?" }
+  ];
+  const UNLOCK = 6;
+
+  // ---------- state ----------
+  const KEY = "problem-explorer-v1";
+  let S = { seen: [], notes: [], forced: false, picked: null, s1: "", s2: "", s3: "" };
+  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); document.getElementById("savedNote").textContent = "Saved in this browser."; }
+    catch (e) { document.getElementById("savedNote").textContent = "Not saved: use Copy before you leave."; }
+  }
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const rowOf = k => ROWS.find(r => r.id === k.split("-")[0]);
+  const lensOf = k => LENSES.find(l => l.id === k.split("-")[1]);
+  let current = null;
+
+  // ---------- matrix ----------
+  function drawMatrix() {
+    const m = document.getElementById("matrix");
+    let h = '<div></div>' + LENSES.map(l => `<div class="mx-h"><div class="lens">${l.name} · ${l.short}</div><div class="q">${l.q}</div></div>`).join("");
+    ROWS.forEach(r => {
+      h += `<div class="mx-r"><b>${r.name}</b><span>${r.sub}</span></div>`;
+      LENSES.forEach(l => {
+        const k = r.id + "-" + l.id;
+        const n = S.notes.filter(x => x.cell === k).length;
+        const cls = ["cell", S.seen.includes(k) ? "seen" : "", n ? "has" : "", current === k ? "on" : ""].join(" ");
+        const meta = n ? `${n} problem${n > 1 ? "s" : ""} noted` : (S.seen.includes(k) ? "explored" : "open");
+        h += `<button type="button" class="${cls}" data-k="${k}" data-lens="${l.name}"><span class="ct">${CELL_TITLE[k]}</span><span class="meta">${meta}</span></button>`;
+      });
+    });
+    m.innerHTML = h;
+    m.querySelectorAll(".cell").forEach(b => b.onclick = () => openCell(b.dataset.k, true));
+    // progress
+    const seen = S.seen.length;
+    document.getElementById("pcount").textContent = `${seen} of 12 boxes explored`;
+    document.getElementById("pbar").style.width = (seen / 12 * 100) + "%";
+    document.getElementById("prows").innerHTML = ROWS.map(r => {
+      const ok = S.seen.some(k => k.startsWith(r.id + "-"));
+      return `<span class="${ok ? "ok" : ""}">${ok ? "✓" : "○"} ${r.name}</span>`;
+    }).join("");
+  }
+
+  // ---------- panel ----------
+  function openCell(k, scroll) {
+    current = k;
+    if (!S.seen.includes(k)) { S.seen.push(k); save(); }
+    const r = rowOf(k), l = lensOf(k);
+    const list = S.notes.filter(x => x.cell === k);
+    const p = document.getElementById("panel");
+    p.hidden = false;
+    p.innerHTML = `
+      <div class="panel-head">
+        <div><span class="badge">${r.name}</span><span class="badge o">${l.name} · ${l.short}</span>
+        <h2 style="margin:.6rem 0 0">${CELL_TITLE[k]}</h2></div>
+        <button class="ico" type="button" id="closeP" aria-label="Close">✕</button>
+      </div>
+      <p class="why" style="margin-top:.8rem">Read each question slowly. Picture real moments, real people, real places. Write down anything that feels even a little bit like a problem. You'll sort them out later.</p>
+      <ul class="prompts">${PROMPTS[k].map(q => `<li>${q}</li>`).join("")}</ul>
+      <label for="newNote"><strong>A problem I noticed here</strong></label>
+      <div class="addrow"><textarea id="newNote" placeholder="In your own words: who has the problem, and what happens?"></textarea>
+      <button class="btnx" type="button" id="addNote">Add</button></div>
+      <ul class="notes">${list.map(n => `<li><button class="ico star ${n.star ? "on" : ""}" data-id="${n.id}" aria-label="Shortlist" title="Shortlist">★</button><p>${esc(n.text)}</p><button class="ico del" data-id="${n.id}" aria-label="Delete" title="Delete">✕</button></li>`).join("")}</ul>
+      ${list.length ? `<p class="why">Tap ★ to shortlist a problem for the evaluate step.</p>` : ""}
+      <div class="nav-cells"><button class="btnx ghost" type="button" id="nextUnseen">Explore an unopened box →</button></div>`;
+    p.querySelector("#closeP").onclick = () => { p.hidden = true; current = null; drawMatrix(); };
+    p.querySelector("#addNote").onclick = () => {
+      const t = p.querySelector("#newNote").value.trim(); if (!t) return;
+      S.notes.push({ id: Date.now().toString(36), cell: k, text: t, star: false, r: {}, touch: [l.id], honest: [] });
+      save(); openCell(k, false); drawAll();
+    };
+    p.querySelectorAll(".star").forEach(b => b.onclick = () => { const n = S.notes.find(x => x.id === b.dataset.id); n.star = !n.star; save(); openCell(k, false); drawEval(); });
+    p.querySelectorAll(".del").forEach(b => b.onclick = () => { S.notes = S.notes.filter(x => x.id !== b.dataset.id); if (S.picked === b.dataset.id) S.picked = null; save(); openCell(k, false); drawAll(); });
+    const unseen = ROWS.flatMap(r => LENSES.map(l => r.id + "-" + l.id)).filter(x => !S.seen.includes(x));
+    const nb = p.querySelector("#nextUnseen");
+    if (!unseen.length) nb.remove();
+    else nb.onclick = () => {
+      // prefer a row the student hasn't touched yet
+      const fresh = unseen.find(x => !S.seen.some(s => s.split("-")[0] === x.split("-")[0])) || unseen[0];
+      openCell(fresh, true);
+    };
+    drawMatrix();
+    if (scroll) p.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- evaluate ----------
+  function unlocked() {
+    const rowsDone = ROWS.every(r => S.seen.some(k => k.startsWith(r.id + "-")));
+    return S.forced || (S.seen.length >= UNLOCK && rowsDone);
+  }
+  function drawEval() {
+    const b = document.getElementById("evalBody");
+    if (!unlocked()) {
+      const need = Math.max(0, UNLOCK - S.seen.length);
+      const missing = ROWS.filter(r => !S.seen.some(k => k.startsWith(r.id + "-"))).map(r => r.name);
+      b.innerHTML = `<div class="locked"><p><strong>Keep exploring first.</strong> Evaluating too early is how people end up with the easiest problem instead of the best one.</p>
+        <p>To open this step: explore ${need ? `<strong>${need} more box${need > 1 ? "es" : ""}</strong>` : "enough boxes"}${missing.length ? `${need ? " and " : ""}at least one box in <strong>${missing.join(", ")}</strong>` : ""}.</p>
+        <p style="margin:0"><a id="forceOpen">I've done my exploring elsewhere. Open it anyway.</a></p></div>`;
+      b.querySelector("#forceOpen").onclick = () => { S.forced = true; save(); drawEval(); };
+      return;
+    }
+    const short = S.notes.filter(n => n.star);
+    if (short.length < 2) {
+      b.innerHTML = `<div class="locked"><p><strong>Shortlist at least 2 problems</strong> (3 is better) by tapping ★ next to them in the boxes above. You can only judge a problem against other problems.</p>
+        <p style="margin:0">${S.notes.length} problem${S.notes.length === 1 ? "" : "s"} noted so far, ${short.length} shortlisted.</p></div>`;
+      return;
+    }
+    b.innerHTML = `<p>Rate each shortlisted problem honestly. The point isn't to find the highest score; it's to see each problem clearly.</p>` +
+      short.map(n => {
+        const r = rowOf(n.cell), l = lensOf(n.cell);
+        const total = CRIT.reduce((s, c) => s + (n.r[c.id] || 0), 0);
+        const touch = n.touch || [l.id];
+        return `<div class="cand ${S.picked === n.id ? "picked" : ""}" data-id="${n.id}">
+          <span class="badge">${r.name}</span><span class="badge o">${l.name}</span>
+          <h3>${esc(n.text)}</h3>
+          ${CRIT.map(c => `<div class="crit"><label>${c.name}<span>${c.hint}</span></label>
+            <div class="dots" data-c="${c.id}">${[1,2,3,4,5].map(v => `<button type="button" class="${(n.r[c.id] || 0) >= v ? "on" : ""}" data-v="${v}" aria-label="${c.name} ${v} of 5">${v}</button>`).join("")}</div></div>`).join("")}
+          <div class="crit"><label>Which lenses does it touch?<span>Tap every one that applies.</span></label><div></div></div>
+          <div class="touch">${LENSES.map(x => `<button type="button" class="${touch.includes(x.id) ? "on" : ""}" data-t="${x.id}">${x.name} · ${x.short}</button>`).join("")}</div>
+          ${touch.length >= 2 ? `<p class="deep">Touches ${touch.length} lenses. This one may run deeper than it looks.</p>` : ""}
+          <div class="honest">
+            <label><input type="checkbox" data-h="easy" ${n.honest && n.honest.includes("easy") ? "checked" : ""}> I'm drawn to this because it's <strong>easy</strong>, not because it matters.</label>
+            <label><input type="checkbox" data-h="seen" ${n.honest && n.honest.includes("seen") ? "checked" : ""}> I've actually <strong>seen</strong> this happen, more than once.</label>
+            <label><input type="checkbox" data-h="ask" ${n.honest && n.honest.includes("ask") ? "checked" : ""}> I could <strong>ask someone</strong> who has this problem this week.</label>
+          </div>
+          <div class="cand-foot"><span class="saved">${total ? `${total} / 20` : "Not rated yet"}${n.honest && n.honest.includes("easy") ? " · honest flag: easy" : ""}</span>
+          <button class="btnx ${S.picked === n.id ? "" : "ghost"}" type="button" data-pick="${n.id}">${S.picked === n.id ? "✓ My problem" : "Choose this one"}</button></div>
+        </div>`;
+      }).join("") +
+      `<p class="why" style="margin-top:1rem">What's happening: a high score helps, but it isn't the answer. A problem you've seen yourself, can test quickly, and that touches more than one lens is usually worth more than a tidy, easy one.</p>`;
+    b.querySelectorAll(".cand").forEach(card => {
+      const n = S.notes.find(x => x.id === card.dataset.id);
+      card.querySelectorAll(".dots").forEach(d => d.querySelectorAll("button").forEach(btn => btn.onclick = () => { n.r[d.dataset.c] = +btn.dataset.v; save(); drawEval(); }));
+      card.querySelectorAll(".touch button").forEach(btn => btn.onclick = () => {
+        n.touch = n.touch || [lensOf(n.cell).id];
+        n.touch = n.touch.includes(btn.dataset.t) ? n.touch.filter(t => t !== btn.dataset.t) : n.touch.concat(btn.dataset.t);
+        save(); drawEval();
+      });
+      card.querySelectorAll("input[data-h]").forEach(cb => cb.onchange = () => {
+        n.honest = n.honest || [];
+        n.honest = cb.checked ? n.honest.concat(cb.dataset.h) : n.honest.filter(h => h !== cb.dataset.h);
+        save(); drawEval();
+      });
+      card.querySelector("[data-pick]").onclick = () => {
+        S.picked = n.id;
+        const s1 = document.getElementById("s1");
+        if (!s1.value.trim()) { s1.value = n.text; S.s1 = n.text; }
+        save(); drawEval();
+        document.getElementById("statement").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+  }
+
+  // ---------- statement + copy ----------
+  ["s1", "s2", "s3"].forEach(id => { const t = document.getElementById(id); t.value = S[id] || ""; t.oninput = () => { S[id] = t.value; save(); }; });
+  function copy(text, btn, label) {
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = label, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { btn.textContent = "Select and copy by hand"; });
+  }
+  document.getElementById("copyStmt").onclick = e => copy(
+    `The problem: ${S.s1 || ""}\nHow I found it: ${S.s2 || ""}\nWhat "fixed" looks like: ${S.s3 || ""}`, e.target, "Copy statement");
+  document.getElementById("copyNotes").onclick = e => copy(
+    ROWS.map(r => LENSES.map(l => {
+      const k = r.id + "-" + l.id, ns = S.notes.filter(n => n.cell === k);
+      return ns.length ? `${r.name} · ${l.name}\n` + ns.map(n => `  ${n.star ? "★ " : "- "}${n.text}`).join("\n") : "";
+    }).filter(Boolean).join("\n")).filter(Boolean).join("\n\n") || "No notes yet.", e.target, "Copy my notes");
+
+  function drawAll() { drawMatrix(); drawEval(); }
+  drawAll();
+})();
+</script>
+</body>
+</html>
