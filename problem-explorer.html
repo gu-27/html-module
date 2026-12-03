@@ -110,7 +110,7 @@
 <li><b>Evaluate</b>Shortlist your best few and test them against each other.</li>
 <li><b>Choose</b>Pick one and write your three-line problem statement.</li>
 </ol>
-<p class="why">What's happening: the grid is a lens, not a filing cabinet. A problem can show up in more than one box, and that's a good sign. Problems that touch several boxes usually run deeper. Your notes stay in this browser on this device; use "Copy my notes" to keep them anywhere else.</p>
+<p class="why">What's happening: the grid is a way to look, not a filing cabinet. A problem can show up in more than one box, and that's a good sign. Problems that touch several boxes usually run deeper. Your notes stay in this browser on this device; use "Copy my notes" to keep them anywhere else.</p>
 </section>
 
 <section class="block" id="map"><h2>1 · Explore the map</h2>
@@ -158,10 +158,10 @@
     { id: "group", name: "A collective", sub: "a team, club, business, community", who: "the group" }
   ];
   const LENSES = [
-    { id: "mind", name: "Mind", short: "Know", q: "What do they know?" },
-    { id: "body", name: "Body", short: "Operate", q: "How do things run?" },
-    { id: "craft", name: "Craft", short: "Can do", q: "What can they do?" },
-    { id: "spirit", name: "Spirit", short: "Why", q: "Why does it matter?" }
+    { id: "mind", name: "Knowledge", q: "What's understood, or not?" },
+    { id: "body", name: "Operations", q: "How do things run day to day?" },
+    { id: "craft", name: "Skills", q: "What can be done, or not yet?" },
+    { id: "spirit", name: "Purpose", q: "Why does it matter?" }
   ];
   const CELL_TITLE = {
     "me-mind": "What don't I understand?",
@@ -275,7 +275,7 @@
   // ---------- matrix ----------
   function drawMatrix() {
     const m = document.getElementById("matrix");
-    let h = '<div></div>' + LENSES.map(l => `<div class="mx-h"><div class="lens">${l.name} · ${l.short}</div><div class="q">${l.q}</div></div>`).join("");
+    let h = '<div></div>' + LENSES.map(l => `<div class="mx-h"><div class="lens">${l.name}</div><div class="q">${l.q}</div></div>`).join("");
     ROWS.forEach(r => {
       h += `<div class="mx-r"><b>${r.name}</b><span>${r.sub}</span></div>`;
       LENSES.forEach(l => {
@@ -308,7 +308,7 @@
     p.hidden = false;
     p.innerHTML = `
       <div class="panel-head">
-        <div><span class="badge">${r.name}</span><span class="badge o">${l.name} · ${l.short}</span>
+        <div><span class="badge">${r.name}</span><span class="badge o">${l.name}</span>
         <h2 style="margin:.6rem 0 0">${CELL_TITLE[k]}</h2></div>
         <button class="ico" type="button" id="closeP" aria-label="Close">✕</button>
       </div>
@@ -372,9 +372,9 @@
           <h3>${esc(n.text)}</h3>
           ${CRIT.map(c => `<div class="crit"><label>${c.name}<span>${c.hint}</span></label>
             <div class="dots" data-c="${c.id}">${[1,2,3,4,5].map(v => `<button type="button" class="${(n.r[c.id] || 0) >= v ? "on" : ""}" data-v="${v}" aria-label="${c.name} ${v} of 5">${v}</button>`).join("")}</div></div>`).join("")}
-          <div class="crit"><label>Which lenses does it touch?<span>Tap every one that applies.</span></label><div></div></div>
-          <div class="touch">${LENSES.map(x => `<button type="button" class="${touch.includes(x.id) ? "on" : ""}" data-t="${x.id}">${x.name} · ${x.short}</button>`).join("")}</div>
-          ${touch.length >= 2 ? `<p class="deep">Touches ${touch.length} lenses. This one may run deeper than it looks.</p>` : ""}
+          <div class="crit"><label>Which areas does it touch?<span>Tap every one that applies.</span></label><div></div></div>
+          <div class="touch">${LENSES.map(x => `<button type="button" class="${touch.includes(x.id) ? "on" : ""}" data-t="${x.id}">${x.name}</button>`).join("")}</div>
+          ${touch.length >= 2 ? `<p class="deep">Touches ${touch.length} areas. This one may run deeper than it looks.</p>` : ""}
           <div class="honest">
             <label><input type="checkbox" data-h="easy" ${n.honest && n.honest.includes("easy") ? "checked" : ""}> I'm drawn to this because it's <strong>easy</strong>, not because it matters.</label>
             <label><input type="checkbox" data-h="seen" ${n.honest && n.honest.includes("seen") ? "checked" : ""}> I've actually <strong>seen</strong> this happen, more than once.</label>
@@ -384,7 +384,7 @@
           <button class="btnx ${S.picked === n.id ? "" : "ghost"}" type="button" data-pick="${n.id}">${S.picked === n.id ? "✓ My problem" : "Choose this one"}</button></div>
         </div>`;
       }).join("") +
-      `<p class="why" style="margin-top:1rem">What's happening: a high score helps, but it isn't the answer. A problem you've seen yourself, can test quickly, and that touches more than one lens is usually worth more than a tidy, easy one.</p>`;
+      `<p class="why" style="margin-top:1rem">What's happening: a high score helps, but it isn't the answer. A problem you've seen yourself, can test quickly, and that touches more than one area is usually worth more than a tidy, easy one.</p>`;
     b.querySelectorAll(".cand").forEach(card => {
       const n = S.notes.find(x => x.id === card.dataset.id);
       card.querySelectorAll(".dots").forEach(d => d.querySelectorAll("button").forEach(btn => btn.onclick = () => { n.r[d.dataset.c] = +btn.dataset.v; save(); drawEval(); }));
