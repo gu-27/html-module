@@ -158,98 +158,38 @@
     { id: "group", name: "A collective", sub: "a team, club, business, community", who: "the group" }
   ];
   const LENSES = [
-    { id: "mind", name: "Knowledge", q: "What's understood, or not?" },
-    { id: "body", name: "Operations", q: "How do things run day to day?" },
-    { id: "craft", name: "Skills", q: "What can be done, or not yet?" },
+    { id: "mind", name: "Knowledge", q: "What's understood?" },
+    { id: "body", name: "Operations", q: "How do they operate?" },
+    { id: "craft", name: "Skills", q: "What can be done?" },
     { id: "spirit", name: "Purpose", q: "Why does it matter?" }
   ];
   const CELL_TITLE = {
-    "me-mind": "What don't I understand?",
-    "me-body": "How does my day actually run?",
-    "me-craft": "What can't I do yet?",
-    "me-spirit": "Why does it matter to me?",
-    "other-mind": "What don't they understand?",
-    "other-body": "How does their day actually run?",
-    "other-craft": "What can't they do yet?",
+    "me-mind": "What do I understand?",
+    "me-body": "How do I operate?",
+    "me-craft": "What can I do?",
+    "me-spirit": "What matters to me?",
+    "other-mind": "What do they understand?",
+    "other-body": "How do they operate?",
+    "other-craft": "What can they do?",
     "other-spirit": "What matters to them?",
-    "group-mind": "What doesn't the group know?",
-    "group-body": "How does the group actually run?",
-    "group-craft": "What can't the group deliver?",
+    "group-mind": "What does the group understand?",
+    "group-body": "How does the group operate?",
+    "group-craft": "What can the group do?",
     "group-spirit": "What is the group for?"
   };
   const PROMPTS = {
-    "me-mind": [
-      "Where do you feel lost, confused or unsure, even after trying?",
-      "What do you keep having to look up, re-learn or ask about?",
-      "What decision have you been putting off because you don't know enough?",
-      "When do your own thoughts, emotions or stress get in the way of seeing clearly?"
-    ],
-    "me-body": [
-      "What do you do by hand, over and over, every week?",
-      "Where does your time go that you wish it didn't?",
-      "What keeps slipping: money, sleep, deadlines, plans with people?",
-      "What do you track in your head that keeps falling out of it?"
-    ],
-    "me-craft": [
-      "What skill would change your next year if you had it?",
-      "What do you practice but don't seem to get better at?",
-      "What do you avoid because you're not good at it yet?",
-      "What do people ask you to do that you can't quite do well?"
-    ],
-    "me-spirit": [
-      "What do you care about that you never make time for?",
-      "Where does your effort feel pointless, and why?",
-      "What would make the work you do feel worth it?",
-      "What do you want to be known for, and what's in the way?"
-    ],
-    "other-mind": [
-      "Who do you know who keeps asking the same question?",
-      "Where does someone close to you get confused or overwhelmed?",
-      "What do they wish someone had explained to them sooner?",
-      "What do they decide by guessing because they don't have the information?"
-    ],
-    "other-body": [
-      "What eats up their time every week?",
-      "What do they track on paper, in texts, or not at all?",
-      "Where do they struggle to coordinate with other people?",
-      "What do they complain about doing, over and over?"
-    ],
-    "other-craft": [
-      "What are they trying to get better at?",
-      "Where do they get stuck when they practice or learn?",
-      "What job or opportunity is just out of their reach, and what skill is missing?",
-      "What do they rely on someone else to do for them?"
-    ],
-    "other-spirit": [
-      "What do they care about most, and are they getting to do it?",
-      "Where do they feel stuck, unseen or unmotivated?",
-      "What would make their effort feel worth it?",
-      "What do they want, that they haven't said out loud?"
-    ],
-    "group-mind": [
-      "What does this group not know that it should?",
-      "Where is important information scattered, lost or stuck in one person's head?",
-      "What decisions does it make by guessing?",
-      "What do new members have to figure out on their own?"
-    ],
-    "group-body": [
-      "What process is slow, manual or easy to get wrong?",
-      "Where do handoffs between people break down?",
-      "What gets tracked in spreadsheets, group chats or memory?",
-      "Where does money, time or effort leak out?"
-    ],
-    "group-craft": [
-      "What can't this group deliver as well as it wants to?",
-      "What does it do worse than others like it?",
-      "What skill walks out the door when someone leaves?",
-      "What would it offer if it could?"
-    ],
-    "group-spirit": [
-      "Does everyone agree on what this group is for?",
-      "Where do people's effort and the group's purpose drift apart?",
-      "What would make members proud to be part of it?",
-      "Who is it supposed to serve, and is it serving them?"
-    ]
+    "me-mind": ["Where is your understanding clear, and where does it get fuzzy?", "What don't you know that you wish you did?", "What happens because of it?"],
+    "me-body": ["How do you actually operate? Walk through it slowly.", "Where is it harder than it should be?", "What would change if it worked the way you want?"],
+    "me-craft": ["What do you want to be able to do?", "What's in the way?", "What would be possible if that gap closed?"],
+    "me-spirit": ["What matters most to you?", "Where does what you do drift away from that?", "What would it look like if they lined up?"],
+    "other-mind": ["Where is their understanding clear, and where does it get fuzzy?", "What don't they know that they wish they did?", "What happens because of it?"],
+    "other-body": ["How do they actually operate? Picture it slowly.", "Where is it harder than it should be for them?", "What would change if it worked the way they want?"],
+    "other-craft": ["What do they want to be able to do?", "What's in their way?", "What would be possible for them if that gap closed?"],
+    "other-spirit": ["What matters most to them?", "Where does what they do drift away from that?", "What would it look like if they lined up?"],
+    "group-mind": ["Where is the group's understanding clear, and where does it get fuzzy?", "What doesn't the group know that it needs to?", "What happens because of it?"],
+    "group-body": ["How does the group actually operate? Walk through it slowly.", "Where is it harder than it should be?", "What would change if it worked the way it should?"],
+    "group-craft": ["What does the group want to be able to do?", "What's in the way?", "What would be possible if that gap closed?"],
+    "group-spirit": ["What is the group for?", "Where does what it does drift away from that?", "What would it look like if they lined up?"]
   };
   const CRIT = [
     { id: "real", name: "How real is it?", hint: "Do you have evidence, or just a hunch?" },
@@ -312,7 +252,7 @@
         <h2 style="margin:.6rem 0 0">${CELL_TITLE[k]}</h2></div>
         <button class="ico" type="button" id="closeP" aria-label="Close">✕</button>
       </div>
-      <p class="why" style="margin-top:.8rem">Read each question slowly. Picture real moments, real people, real places. Write down anything that feels even a little bit like a problem. You'll sort them out later.</p>
+      <p class="why" style="margin-top:.8rem">Sit with each question. There's no right answer and nothing to look up. Think of real moments and real people, then write down anything that feels like a problem. You'll sort them out later.</p>
       <ul class="prompts">${PROMPTS[k].map(q => `<li>${q}</li>`).join("")}</ul>
       <label for="newNote"><strong>A problem I noticed here</strong></label>
       <div class="addrow"><textarea id="newNote" placeholder="In your own words: who has the problem, and what happens?"></textarea>
